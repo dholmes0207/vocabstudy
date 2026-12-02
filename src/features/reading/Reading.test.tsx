@@ -87,6 +87,16 @@ describe('Reading a story aloud', () => {
     expect(screen.getByRole('dialog', { name: 'drink' })).toHaveTextContent('uống')
   })
 
+  it('closes the meaning on Escape, and when the questions open', async () => {
+    renderStory()
+    fireEvent.click(await screen.findByRole('button', { name: 'drinks' }))
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(screen.queryByRole('dialog')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'drinks' }))
+    fireEvent.click(screen.getByRole('button', { name: /Answer \d+ questions/ }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
+
   it('saves a tapped word to learn later, and can take it back', async () => {
     renderStory()
     fireEvent.click(await screen.findByRole('button', { name: 'drinks' }))
