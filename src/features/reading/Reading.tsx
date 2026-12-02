@@ -282,6 +282,13 @@ function StoryView({ story, next }: { story: Story; next?: Story }) {
   // tap otherwise waits 1–2 s on mobile data.
   useEffect(() => prefetchAudio(story.sentences.map((s) => textAudio(s.en))), [story])
   useEffect(() => prefetchAudio([gloss && wordAudio(gloss.id)]), [gloss])
+  // Escape closes the word's meaning, as with the app's other pop-ups.
+  useEffect(() => {
+    if (!gloss) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setGloss(null)
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [gloss])
 
   if (quiz) return <StoryQuiz story={story} nextStory={next} onBack={() => setQuiz(false)} />
   if (dictate)
@@ -468,13 +475,23 @@ function StoryView({ story, next }: { story: Story; next?: Story }) {
         ))}
       </section>
 
-      <button className="btn-primary h-12 w-full" onClick={() => setQuiz(true)}>
+      <button
+        className="btn-primary h-12 w-full"
+        onClick={() => {
+          setGloss(null)
+          setQuiz(true)
+        }}
+      >
         <BookOpenText className="h-5 w-5" />
         {t(
           `Trả lời ${story.questions.length} câu hỏi`,
           `Answer ${story.questions.length} questions`
         )}
       </button>
+
+      {/* The meaning card floats over the bottom of the screen: room to scroll
+          the last lines and the questions button above it. */}
+      {gloss && <div aria-hidden="true" className="h-40" />}
 
       {gloss &&
         createPortal(
