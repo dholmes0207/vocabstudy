@@ -13,6 +13,7 @@ import WordInsight from '@/components/WordInsight'
 import MySentence from '@/components/MySentence'
 import PronounceTrainer from '@/components/PronounceTrainer'
 import { useT } from '@/lib/i18n'
+import { useWarmingUp } from '@/hooks/useWarmingUp'
 import { KNOWN_CHECK_DAYS, phaseOf } from '@/lib/srs'
 
 // A learning session for a beginner, in small groups:
@@ -220,6 +221,10 @@ function MeetCards({
   // Only for a word not in the schedule yet: a deck replay also shows words
   // being reviewed, and those already get checked at the right time.
   const isNew = useStudy((s) => phaseOf(s.progress[lang]?.cards[word.id]) === 'new')
+  // Warm-up (lib/beginner.ts): the word, its sound, meaning, example and tip;
+  // phrases, family, "write your own sentence" and "try saying it" wait behind
+  // "More about this word" so a first card is not a wall of blocks.
+  const light = useWarmingUp()
 
   useProvideContext(`Đang làm quen từ "${word.word}"`, {
     word: word.word,
@@ -295,9 +300,30 @@ function MeetCards({
       </p>
 
       <div className="card space-y-4 p-6">
-        <WordInsight key={word.id} word={word} ttsLang={ttsLang} variant="full" />
-        <MySentence key={`mine-${word.id}`} word={word} lang={lang} />
-        <TrySaying key={`say-${word.id}`} word={word} ttsLang={ttsLang} />
+        {light ? (
+          <>
+            <WordInsight key={word.id} word={word} ttsLang={ttsLang} variant="full" extras="hide" />
+            <details
+              key={`more-${word.id}`}
+              className="rounded-xl border border-slate-200 px-4 py-2 dark:border-slate-700"
+            >
+              <summary className="cursor-pointer py-1 text-sm font-semibold text-slate-600 dark:text-slate-300">
+                {t('Thêm về từ này (không bắt buộc)', 'More about this word (optional)')}
+              </summary>
+              <div className="space-y-4 pb-2 pt-3">
+                <WordInsight word={word} ttsLang={ttsLang} variant="details" extras="only" />
+                <MySentence word={word} lang={lang} />
+                <TrySaying word={word} ttsLang={ttsLang} />
+              </div>
+            </details>
+          </>
+        ) : (
+          <>
+            <WordInsight key={word.id} word={word} ttsLang={ttsLang} variant="full" />
+            <MySentence key={`mine-${word.id}`} word={word} lang={lang} />
+            <TrySaying key={`say-${word.id}`} word={word} ttsLang={ttsLang} />
+          </>
+        )}
         {onKnown && isNew && (
           <div className="border-t border-slate-100 pt-3 text-center dark:border-slate-800">
             <button

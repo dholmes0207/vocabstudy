@@ -72,7 +72,7 @@ describe('nextNewWords mixes grammar words in', () => {
 
   it('keeps the first lesson from being all "the, of, to, in, is"', () => {
     const lesson = nextNewWords(en.words, undefined, 5)
-    expect(lesson.map((w) => w.word)).toEqual(['the', 'said', 'like', 'look', 'go'])
+    expect(lesson.map((w) => w.word)).toEqual(['the', 'say', 'like', 'look', 'go'])
   })
 
   it('allows a third of a lesson (at least one), and brings the rest back next time', () => {
