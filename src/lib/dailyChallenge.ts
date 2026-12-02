@@ -8,6 +8,11 @@ import { mulberry32 } from './sky'
 // toward the one study streak (lib/motivation.ts liveStreak); it has none of its own.
 
 export const CHALLENGE_SIZE = 5
+/**
+ * The day's words come from the pack's most common words (course order), so a
+ * first-week learner is not handed "cure" or "unicorn" (docs/design/learner-walkthrough.md).
+ */
+export const CHALLENGE_POOL = 1000
 
 /** Read, hear, recall: the kinds of question in order. */
 const MODES: QuizMode[] = ['en-to-vi', 'listen', 'vi-to-en', 'en-to-vi', 'listen']
@@ -21,7 +26,7 @@ function seedOf(code: string, day: number): number {
 /** The day's words: CHALLENGE_SIZE distinct words, the same on every device. */
 export function challengeWords(words: readonly Word[], code: string, day: number): Word[] {
   const rand = mulberry32(seedOf(code, day))
-  const pool = [...words]
+  const pool = words.slice(0, CHALLENGE_POOL)
   const picked: Word[] = []
   while (picked.length < CHALLENGE_SIZE && pool.length) {
     picked.push(pool.splice(Math.floor(rand() * pool.length), 1)[0])

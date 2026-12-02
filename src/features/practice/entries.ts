@@ -433,6 +433,43 @@ export const GROUPS: { id: PracticeGroup; title: string; titleEn: string }[] = [
   { id: 'games', title: 'Trò chơi', titleEn: 'Games' },
 ]
 
+/**
+ * Groups in the order a learner sees them: during the warm-up (lib/beginner.ts)
+ * exam practice goes last, under the screens a first week can use.
+ */
+export function groupsFor(warmingUp: boolean): typeof GROUPS {
+  return warmingUp
+    ? [...GROUPS.filter((g) => g.id !== 'exam'), ...GROUPS.filter((g) => g.id === 'exam')]
+    : GROUPS
+}
+
+/**
+ * Screens that suit a first week: phrases, grammar, topics, stories, gentle
+ * games and listening, the sound systems. "Try something new" only suggests
+ * these during the warm-up; timed games, exams, idioms and the like wait.
+ */
+export const WARMUP_FRIENDLY: ReadonlySet<string> = new Set([
+  '/phrases',
+  '/grammar',
+  '/topics',
+  '/reading',
+  '/listen',
+  '/quiz',
+  '/speaking',
+  '/games/match',
+  '/games/order',
+  '/sounds',
+  '/pinyin',
+  '/hangul',
+  '/numbers',
+  '/measure-words',
+])
+
+/** The entries "Try something new" may suggest (lib/discover.ts). */
+export function suggestable<T extends { to: string }>(entries: T[], warmingUp: boolean): T[] {
+  return warmingUp ? entries.filter((e) => WARMUP_FRIENDLY.has(e.to)) : entries
+}
+
 /** Which group each entry sits in; the test checks every entry has one. */
 export const GROUP_OF: Record<string, PracticeGroup> = {
   '/hsk': 'exam',

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { LanguagePack } from '@/types'
 import {
   CHALLENGE_SIZE,
+  CHALLENGE_POOL,
   challengeQuestions,
   challengeWords,
   recordChallenge,
@@ -18,6 +19,12 @@ describe('the daily challenge', () => {
     expect(new Set(a).size).toBe(CHALLENGE_SIZE)
     expect(challengeWords(en.words, 'en', 20001).map((w) => w.id)).not.toEqual(a)
     expect(challengeWords(en.words, 'zh', 20000).map((w) => w.id)).not.toEqual(a)
+  })
+
+  it('picks the day words among the most common ones', () => {
+    const common = new Set(en.words.slice(0, CHALLENGE_POOL).map((w) => w.id))
+    for (let day = 20000; day < 20060; day++)
+      for (const w of challengeWords(en.words, 'en', day)) expect(common.has(w.id)).toBe(true)
   })
 
   it('asks the day words in reading, listening and recall questions', () => {

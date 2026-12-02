@@ -99,6 +99,20 @@ describe('pickDictationRound', () => {
     expect(round.map((w) => w.id).sort()).toEqual([2, 3, 4])
   })
 
+  it('gives a newcomer every sentence of their few words before topping up', () => {
+    const words = [
+      ...Array.from({ length: 10 }, (_, i) => word(i + 1, 'This is a simple sentence.')),
+      word(50, 'I like this song very much.'),
+      word(51, 'Look at the beautiful sky.'),
+    ]
+    for (let run = 0; run < 10; run++) {
+      const ids = pickDictationRound(words, { 50: {}, 51: {} } as never, 6).map((w) => w.id)
+      expect(ids).toHaveLength(6)
+      expect(ids).toContain(50)
+      expect(ids).toContain(51)
+    }
+  })
+
   it('still has something to offer before any study', () => {
     const words = Array.from({ length: 10 }, (_, i) => word(i + 1, 'This is a simple sentence.'))
     expect(pickDictationRound(words, {}, 6)).toHaveLength(6)

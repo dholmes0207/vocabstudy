@@ -1,17 +1,26 @@
 /** @vitest-environment jsdom */
 import { cleanup, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import '@testing-library/jest-dom/vitest'
 import { useSettings } from '@/store/settingsStore'
 import { useVisited } from '@/store/visitedStore'
 import { useActivity } from '@/store/activityStore'
-import { GROUPS, GROUP_OF, PRACTICE } from './entries'
+import { useStudy } from '@/store/studyStore'
+import { WARMUP_WORDS } from '@/lib/beginner'
+import { GROUPS, GROUP_OF, PRACTICE, WARMUP_FRIENDLY } from './entries'
 import Practice from './Practice'
 
 afterEach(cleanup)
 
-const renderFor = (code: string) => {
+/** A learner past the warm-up, unless `started` says otherwise. */
+const startWords = (code: string, started: number) => {
+  useStudy.setState({ progress: {} })
+  for (let id = 1; id <= started; id++) useStudy.getState().recordAnswer(code, id, true)
+}
+
+const renderFor = (code: string, started = WARMUP_WORDS) => {
+  startWords(code, started)
   useSettings.setState({ uiLang: 'en', currentLang: code })
   useVisited.setState({ seen: PRACTICE.map((e) => e.to) })
   useActivity.setState({ counts: {} })
@@ -82,5 +91,40 @@ describe('Practice hub', () => {
   it('has no suggestion once everything has been tried', () => {
     renderFor('en')
     expect(screen.queryByRole('heading', { name: 'Suggested for you today' })).toBeNull()
+  })
+})
+
+describe('Practice hub during the warm-up (docs/design/learner-walkthrough.md)', () => {
+  const newcomer = (code: string) => {
+    startWords(code, 5)
+    useSettings.setState({ uiLang: 'en', currentLang: code })
+    useVisited.setState({ seen: [] })
+    useActivity.setState({ counts: {} })
+    render(
+      <MemoryRouter>
+        <Practice />
+      </MemoryRouter>
+    )
+  }
+
+  it('puts exam practice last, under the screens a first week can use', () => {
+    newcomer('en')
+    const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
+    expect(headings.at(-1)).toBe('Exam practice')
+  })
+
+  it('suggests only a screen that suits a first week, whatever the day', () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    for (let day = 0; day < 40; day++) {
+      vi.setSystemTime(new Date(2026, 11, 1 + day, 12))
+      for (const code of ['en', 'zh']) {
+        newcomer(code)
+        const section = screen.getByRole('region', { name: 'Suggested for you today' })
+        const href = section.querySelector('a')!.getAttribute('href')!
+        expect(WARMUP_FRIENDLY.has(href), `${code} day ${day}: ${href}`).toBe(true)
+        cleanup()
+      }
+    }
+    vi.useRealTimers()
   })
 })

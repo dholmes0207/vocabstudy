@@ -2,24 +2,28 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { useSettings } from '@/store/settingsStore'
 import { useVisited } from '@/store/visitedStore'
-import { PRACTICE, entryDesc } from '@/features/practice/entries'
+import { PRACTICE, entryDesc, suggestable } from '@/features/practice/entries'
 import { availableIn } from '@/lib/packContent'
 import { pickDiscovery } from '@/lib/discover'
 import { today } from '@/lib/date'
 import { useT } from '@/lib/i18n'
+import { useWarmingUp } from '@/hooks/useWarmingUp'
 
 /**
  * "Hôm nay thử gì mới?": one practice screen this device has not opened yet
  * (counted from when the app started keeping track), a different one each
- * day, until all have been tried.
+ * day, until all have been tried. A learner still warming up is only offered
+ * the screens that suit a first week.
  */
 export default function DiscoverCard() {
   const t = useT()
   const code = useSettings((s) => s.currentLang)
   const seen = useVisited((s) => s.seen)
+  const warmingUp = useWarmingUp()
   const entries = PRACTICE.filter((e) => availableIn(e.to, code))
+  // During the warm-up only screens that suit a first week (practice/entries.ts).
   const pick = pickDiscovery(
-    entries.map((e) => e.to),
+    suggestable(entries, warmingUp).map((e) => e.to),
     seen,
     today()
   )
