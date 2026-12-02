@@ -24,6 +24,8 @@ interface Props {
 
 export default function PosBadge({ category, raw, className = '' }: Props) {
   const label = posLabel(category, useUiLang())
+  // "Other" tells a learner nothing (你好, 谢谢 are set phrases): no badge.
+  if (category === 'other' && !raw) return null
   return (
     <span className={`chip ${STYLES[category]} ${className}`} title={label}>
       {raw || label}

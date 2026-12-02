@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import type { PosCategory, Word } from '@/types'
-import { buildSkeleton, checkFillAnswer, gapSentence, generateQuiz, makeQuestion } from './quiz'
+import {
+  DISTRACTOR_NEIGHBOURS,
+  buildSkeleton,
+  checkFillAnswer,
+  gapSentence,
+  generateQuiz,
+  makeQuestion,
+} from './quiz'
 
 function word(over: Partial<Word> & Pick<Word, 'id' | 'word'>): Word {
   return {
@@ -244,6 +251,95 @@ describe('makeQuestion', () => {
   it('falls back to the meaning when fill mode cannot gap the example', () => {
     const noExample = word({ id: 99, word: 'ability', meaning: 'khả năng' })
     expect(makeQuestion(noExample, pool, 'fill').prompt).toBe('khả năng')
+  })
+})
+
+describe("distractors at the learner's level", () => {
+  // 200 nouns in course order; the pack is ordered the same way.
+  const course: Word[] = Array.from({ length: 200 }, (_, i) =>
+    word({ id: i + 1, word: `noun${i + 1}`, meaning: `nghĩa ${i + 1}` })
+  )
+
+  it('draws wrong options from the words next to the target in course order', () => {
+    for (let run = 0; run < 30; run++) {
+      const q = makeQuestion(course[99], course, 'en-to-vi')
+      const others = q.options.filter((o) => !o.correct)
+      expect(others).toHaveLength(3)
+      for (const o of others)
+        expect(Math.abs(o.wordId! - 100)).toBeLessThanOrEqual(DISTRACTOR_NEIGHBOURS)
+    }
+  })
+
+  it('never offers another form of the same word ("went" also fits a gap for "go")', () => {
+    const verb = (id: number, w: string) => word({ id, word: w, pos: 'v.', posCategory: 'verb' })
+    const go = word({
+      id: 1,
+      word: 'go',
+      pos: 'v.',
+      posCategory: 'verb',
+      exampleEn: 'We go to the beach every summer.',
+    })
+    const verbs = [
+      go,
+      verb(2, 'went'),
+      verb(3, 'goes'),
+      verb(4, 'eat'),
+      verb(5, 'see'),
+      verb(6, 'run'),
+    ]
+    for (let run = 0; run < 20; run++) {
+      const texts = makeQuestion(go, verbs, 'context').options.map((o) => o.text)
+      expect(texts).not.toContain('went')
+      expect(texts).not.toContain('goes')
+    }
+    const said = verb(7, 'said')
+    for (let run = 0; run < 20; run++) {
+      const texts = makeQuestion(
+        said,
+        [said, verb(8, 'say'), ...verbs.slice(3)],
+        'vi-to-en'
+      ).options
+      expect(texts.map((o) => o.text)).not.toContain('say')
+    }
+  })
+
+  it('still finds three for a target outside the pool or in a tiny pool', () => {
+    const stranger = word({ id: 999, word: 'stranger' })
+    expect(makeQuestion(stranger, course, 'en-to-vi').options).toHaveLength(4)
+    expect(makeQuestion(course[0], course.slice(0, 4), 'en-to-vi').options).toHaveLength(4)
+  })
+})
+
+describe('a gap for a grammar word', () => {
+  const grammar = (id: number, w: string, posCategory: PosCategory) =>
+    word({ id, word: w, pos: 'x', posCategory, meaning: `nghĩa ${w}` })
+  const aAn = word({
+    id: 1,
+    word: 'a / an',
+    pos: 'art.',
+    posCategory: 'article',
+    exampleEn: 'She has a book and an apple.',
+    exampleVi: 'Cô ấy có một quyển sách và một quả táo.',
+  })
+  const pack = [
+    grammar(2, 'the', 'article'),
+    aAn,
+    grammar(3, 'this', 'determiner'),
+    grammar(4, 'his', 'determiner'),
+    grammar(5, 'of', 'preposition'),
+    grammar(6, 'you', 'pronoun'),
+    ...Array.from({ length: 10 }, (_, i) => word({ id: 10 + i, word: `noun${i}` })),
+  ]
+
+  it('offers the form the gap needs and no other word that could fill it', () => {
+    for (let run = 0; run < 20; run++) {
+      const q = makeQuestion(aAn, pack, 'context')
+      expect(q.prompt).toBe('She has _____ book and an apple.')
+      expect(q.options.find((o) => o.correct)?.text).toBe('a')
+      const wrong = q.options.filter((o) => !o.correct).map((o) => o.text)
+      expect(wrong).toHaveLength(3)
+      for (const t of wrong) expect(t).toMatch(/^noun/)
+    }
   })
 })
 
