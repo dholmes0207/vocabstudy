@@ -62,3 +62,46 @@ Thấy nhưng **không** sửa trong đợt này, cần chủ dự án quyết:
   trong nhóm người mới; thử thách trong 1.000 từ đầu; nhãn `other` bị ẩn; Nghe chép lấy từ đã gặp.
 - Đi lại đúng kịch bản trên bằng trình duyệt sau khi sửa và so ảnh trước/sau.
 - Đủ bộ kiểm như CI (format, lint, typecheck, test, build, e2e kèm quét a11y).
+
+## Lượt 2: quét độ ổn định
+
+- 52 màn × 3 ngôn ngữ × giao diện sáng và tối, trên điện thoại, với người học có 60 từ đang học:
+  không lỗi JavaScript, không màn trắng, không lọt chữ `undefined`/`NaN`, không tràn ngang.
+- Thêm hai trạng thái cực đoan: người hoàn toàn mới (chưa có dữ liệu), và người học lâu (4.515 thẻ,
+  hàng nghìn từ quá hạn, 365 ngày lịch sử, 522 KB dữ liệu). Cả hai đều sạch.
+- Tốc độ, giả lập CPU điện thoại chậm gấp 4 lần: tải các màn chính 1,0–1,7 giây; mỗi lần trả lời
+  150–380 ms. Không khác đáng kể giữa 13 KB và 522 KB dữ liệu.
+- Service worker: khung app ưu tiên mạng, nên bản deploy mới luôn được dùng; dữ liệu bài học dùng
+  bản cache rồi làm mới ngầm; có công tắc tắt khẩn cấp.
+
+## Lượt 3: chạy hết từng luồng
+
+Đã chạy tới màn kết quả và kiểm tiến độ được lưu:
+
+- ngữ pháp (4 bài tiếng Anh, 1 bài tiếng Trung);
+- truyện ngắn (2 truyện mỗi ngôn ngữ, lộ trình ghi 2/2);
+- câu giao tiếp, quiz gõ chữ (có pinyin không dấu);
+- Ghép cặp, Xếp câu, bài xếp lớp, học theo chủ đề, ôn bằng thẻ lật;
+- pinyin, lượng từ, HSK, cụm động từ, thành ngữ, collocation, từ dễ nhầm;
+- tiếng Hàn từ đầu.
+
+Đã thử thêm:
+
+- đổi giao diện Việt/Anh và đổi ngôn ngữ học (Anh → Trung → Anh → Hàn) giữa phiên ôn;
+- tải lại trang, Quay lại/Tiến tới của trình duyệt;
+- micro bị chặn (app báo rõ cách bật);
+- trợ lý AI khi chưa đăng nhập (mời đăng nhập).
+
+| #   | Mức | Ở đâu                          | Người học thấy gì                                                                                             | Sửa ở  |
+| --- | --- | ------------------------------ | ------------------------------------------------------------------------------------------------------------- | ------ |
+| 13  | P1  | HSK hỏi–đáp (do #296)          | Sang câu mới khi câu hỏi cũ còn phát: câu trả lời cũ phát chồng lên câu mới.                                  | #299   |
+| 14  | P1  | Truyện ngắn                    | Bảng nghĩa của từ không đóng được bằng Esc, che nút "Trả lời câu hỏi" ở cuối truyện.                          | #300   |
+| 15  | P2  | Tra từ                         | Tìm "went" thì "twenty" lên trước "went".                                                                     | #301   |
+| 16  | P3  | Giao diện tiếng Anh            | Chữ tiếng Việt lọt: "trang 1/32" (Tra từ), "mới/1n/2n" (Thống kê), "Nữ (Mỹ)" (Cài đặt), "Từ 1/5" (Luyện nói). | #301   |
+| 17  | P3  | Nút chọn ngôn ngữ (điện thoại) | Trình đọc màn hình chỉ đọc "cờ Anh", không biết là nút chọn ngôn ngữ học.                                     | #301   |
+| 18  | P3  | Lỗi tải dữ liệu                | Mạng hỏng lúc mở app: màn lỗi chỉ ghi "Failed to fetch". Giờ có câu dễ hiểu, lỗi kỹ thuật để dòng nhỏ.        | PR này |
+
+Thấy nhưng không sửa, vì là cách diễn đạt chứ không phải lỗi:
+
+- "🥉 còn 15 từ" cạnh "0/20 thành thạo" ở Học theo chủ đề. Huy chương Đồng tính theo từ đã bắt đầu
+  học, không phải thành thạo; đọc lướt dễ hiểu nhầm.

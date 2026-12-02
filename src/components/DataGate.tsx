@@ -29,7 +29,14 @@ export function DataGate({ children }: { children: React.ReactNode }) {
           <h1 className="mt-3 text-lg font-bold">
             {t('Không tải được dữ liệu', "Couldn't load the word list")}
           </h1>
-          <p className="mt-2 text-sm text-slate-500">{error}</p>
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+            {t(
+              'Kiểm tra kết nối mạng rồi thử lại. Tiến độ học của bạn vẫn an toàn trên máy này.',
+              'Check your internet connection and try again. Your progress is safe on this device.'
+            )}
+          </p>
+          {/* The browser's own words, for a bug report. */}
+          {error && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">({error})</p>}
           <button className="btn-primary mt-5" onClick={() => location.reload()}>
             {t('Thử lại', 'Try again')}
           </button>

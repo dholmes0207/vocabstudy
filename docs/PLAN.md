@@ -265,7 +265,11 @@ khi đạt cả 5.
 | 02/12 | Đi thử như người mới (#1–3, 11): đáp án nhiễu gần trình độ, "a / an" đúng dạng, ẩn nhãn "Other"               | #295 | Đạt | Đạt | Đạt | Người mới không còn gặp "plateau", "đồi cát" làm đáp án; câu điền chỉ một đáp án đúng       | Đạt |
 | 02/12 | Đi thử như người mới (#4–5): nút loa không kẹt "đang phát", "an English"                                      | #296 | Đạt | Đạt | Đạt | Bấm loa này rồi loa khác, loa trước tắt viền; câu bị cắt không bị giọng máy đọc lại         | Đạt |
 | 02/12 | Đi thử như người mới (#6–7): thẻ gọn ở cấp Khởi động, học "say" trước "said"                                  | #297 | Đạt | Đạt | Đạt | Thẻ từ đầu tiên vừa một màn hình; viết câu, cụm từ, họ từ không còn ép người mới            | Đạt |
-| 02/12 | Đi thử như người mới (#8–10, 12): gợi ý hợp người mới, thử thách trong 1.000 từ đầu, Nghe chép lấy câu đã học |      | Đạt | Đạt | Đạt | Tuần đầu không bị gợi ý TOEIC, trò 60 giây hay từ "kỳ lân"; nghe chép đúng những từ vừa học | Đạt |
+| 02/12 | Đi thử như người mới (#8–10, 12): gợi ý hợp người mới, thử thách trong 1.000 từ đầu, Nghe chép lấy câu đã học | #298 | Đạt | Đạt | Đạt | Tuần đầu không bị gợi ý TOEIC, trò 60 giây hay từ "kỳ lân"; nghe chép đúng những từ vừa học | Đạt |
+| 02/12 | Lượt 3: clip bị cắt ngang báo "đã dừng", không phát chồng câu trả lời HSK (lỗi do #296)                       | #299 | Đạt | Đạt | Đạt | Sang câu mới khi câu cũ còn đọc không còn hai giọng chồng nhau                              | Đạt |
+| 02/12 | Lượt 3: bảng nghĩa của từ trong truyện đóng bằng Esc, không che nút trả lời                                   | #300 | Đạt | Đạt | Đạt | Đọc truyện, tra từ rồi trả lời câu hỏi không bị bảng nổi chắn đường                         | Đạt |
+| 02/12 | Lượt 3: tra từ khớp đúng lên đầu; bỏ 5 chỗ chữ tiếng Việt lọt vào giao diện tiếng Anh                         | #301 | Đạt | Đạt | Đạt | Tìm "went" thấy ngay "went"; giao diện tiếng Anh không còn chữ Việt lạc                     | Đạt |
+| 02/12 | Lượt 2–3: màn lỗi tải dữ liệu nói bằng lời dễ hiểu; ghi kết quả quét ổn định vào tài liệu                     |      | Đạt | Đạt | Đạt | Mạng hỏng lúc mở app thì biết phải làm gì, biết tiến độ vẫn an toàn                         | Đạt |
 
 ---
 
