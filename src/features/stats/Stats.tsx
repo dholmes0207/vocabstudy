@@ -178,7 +178,11 @@ export default function Stats() {
                   />
                 </div>
                 <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                  {isMaster ? '🏆' : box === 0 ? 'mới' : `${INTERVALS[box - 1]}n`}
+                  {isMaster
+                    ? '🏆'
+                    : box === 0
+                      ? t('mới', 'new')
+                      : t(`${INTERVALS[box - 1]}n`, `${INTERVALS[box - 1]}d`)}
                 </span>
               </div>
             )

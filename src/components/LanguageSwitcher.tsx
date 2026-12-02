@@ -32,6 +32,8 @@ export default function LanguageSwitcher() {
         className="btn-secondary h-10 gap-1.5 !px-3"
         aria-haspopup="listbox"
         aria-expanded={open}
+        // On a phone only the flag shows: name the button for screen readers.
+        aria-label={t(`Ngôn ngữ đang học: ${active.nativeName}`, `Learning: ${active.name}`)}
       >
         <span className="text-lg leading-none">{active.flag}</span>
         <span className="hidden text-sm sm:inline">{t(active.nativeName, active.name)}</span>
