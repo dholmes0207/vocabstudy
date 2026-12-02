@@ -67,6 +67,7 @@ export default function SpeakButton({
       rate,
       onStart: () => setSpeaking(true),
       onEnd: () => setSpeaking(false),
+      onStop: () => setSpeaking(false),
     })
   }
 

@@ -145,10 +145,13 @@ export function prefetchAudio(urls: (string | undefined | null)[]): void {
 
 let current: HTMLAudioElement | null = null
 /**
- * Ends the clip that is playing: a paused <audio> fires no "ended", so without
- * this the button that started it would keep its "playing" ring for good.
+ * Cuts off the clip that is playing and tells its `onStop`: a paused <audio>
+ * fires no "ended", so without this the button that started it would keep its
+ * "playing" ring for good. It never calls `onEnd`, which means "played to the
+ * end" and starts the next clip of a chain (a question's answer, a story's
+ * next line): a cut-off clip must not start one over the clip that cut it.
  */
-let endCurrent: (() => void) | null = null
+let stopCurrent: (() => void) | null = null
 
 function clampRate(rate: number): number {
   return Math.max(0.5, Math.min(1.5, rate))
@@ -156,8 +159,8 @@ function clampRate(rate: number): number {
 
 /** Stop any in-flight pronunciation (audio file or speech). */
 export function stopPronounce(): void {
-  const end = endCurrent
-  endCurrent = null
+  const end = stopCurrent
+  stopCurrent = null
   if (current) {
     current.pause()
     current = null
@@ -175,7 +178,10 @@ export interface PronounceOptions {
   lang: string
   rate?: number
   onStart?: () => void
+  /** Played to the end (or the fallback voice finished). */
   onEnd?: () => void
+  /** Cut off by stopPronounce() or the next pronounce() before the end. */
+  onStop?: () => void
 }
 
 /**
@@ -184,10 +190,30 @@ export interface PronounceOptions {
  */
 export function pronounce(opts: PronounceOptions): void {
   stopPronounce()
-  const { audioSrc, text, lang, rate = 1, onStart, onEnd } = opts
+  const { audioSrc, text, lang, rate = 1, onStart, onEnd, onStop } = opts
+
+  // The browser voice: a cancelled utterance still reports an end (as an
+  // error), which must not count as played to the end.
+  const viaSpeech = () => {
+    let stopped = false
+    const cutSpeech = () => {
+      stopped = true
+      onStop?.()
+    }
+    stopCurrent = cutSpeech
+    speak(text, {
+      lang,
+      rate,
+      onStart,
+      onEnd: () => {
+        if (stopCurrent === cutSpeech) stopCurrent = null
+        if (!stopped) onEnd?.()
+      },
+    })
+  }
 
   if (!audioSrc || missing.has(audioSrc)) {
-    speak(text, { lang, rate, onStart, onEnd })
+    viaSpeech()
     return
   }
 
@@ -211,8 +237,7 @@ export function pronounce(opts: PronounceOptions): void {
     settled = true
     done()
     if (current === audio) current = null
-    if (endCurrent === end) endCurrent = null
-    speak(text, { lang, rate, onStart, onEnd })
+    viaSpeech()
   }
   const onPlaying = () => {
     if (settled) return
@@ -222,18 +247,18 @@ export function pronounce(opts: PronounceOptions): void {
   const onEnded = () => {
     done()
     if (current === audio) current = null
-    if (endCurrent === end) endCurrent = null
+    if (stopCurrent === cut) stopCurrent = null
     keepReady(audioSrc, audio)
     onEnd?.()
   }
   // Stopped by the next tap: a pause can make play() reject, which must not
   // start the browser voice for the clip that was just cut off.
-  const end = () => {
+  const cut = () => {
     settled = true
     done()
-    onEnd?.()
+    onStop?.()
   }
-  endCurrent = end
+  stopCurrent = cut
 
   audio.addEventListener('playing', onPlaying)
   audio.addEventListener('ended', onEnded)

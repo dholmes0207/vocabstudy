@@ -81,29 +81,62 @@ describe('prefetchAudio + pronounce', () => {
     expect(speak).toHaveBeenCalledWith('Hello there.', expect.objectContaining({ lang: 'en-US' }))
   })
 
-  it('ends the clip it cuts off, so the first button stops showing "playing"', async () => {
+  it('tells the clip it cuts off that it stopped, so its button stops showing "playing"', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn(async () => new Response('', { status: 200 }))
     )
     const { pronounce } = await import('./audio')
-    const first = { onStart: vi.fn(), onEnd: vi.fn() }
+    const first = { onStart: vi.fn(), onEnd: vi.fn(), onStop: vi.fn() }
     pronounce({ audioSrc: '/audio/en/aria/t/a.mp3', text: 'the sun', lang: 'en-US', ...first })
     FakeAudio.made[0].emit('playing')
     expect(first.onStart).toHaveBeenCalledTimes(1)
 
-    const second = { onEnd: vi.fn() }
+    const second = { onEnd: vi.fn(), onStop: vi.fn() }
     pronounce({
       audioSrc: '/audio/en/aria/t/b.mp3',
       text: 'the first time',
       lang: 'en-US',
       ...second,
     })
-    expect(first.onEnd).toHaveBeenCalledTimes(1)
-    expect(second.onEnd).not.toHaveBeenCalled()
+    expect(first.onStop).toHaveBeenCalledTimes(1)
+    // Cut off is not "played to the end": that would start the next clip of a chain.
+    expect(first.onEnd).not.toHaveBeenCalled()
     FakeAudio.made[1].emit('ended')
     expect(second.onEnd).toHaveBeenCalledTimes(1)
-    expect(first.onEnd).toHaveBeenCalledTimes(1)
+    expect(second.onStop).not.toHaveBeenCalled()
+  })
+
+  it('does not let a cut-off question start its answer over the next clip', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('', { status: 200 }))
+    )
+    const { pronounce } = await import('./audio')
+    // HSK question and answer: the answer plays once the question has ended.
+    pronounce({
+      audioSrc: '/audio/zh/t/q.mp3',
+      text: '你去哪儿？',
+      lang: 'zh-CN',
+      onEnd: () => pronounce({ audioSrc: '/audio/zh/t/a.mp3', text: '我去学校。', lang: 'zh-CN' }),
+    })
+    pronounce({ audioSrc: '/audio/zh/t/next.mp3', text: '你好吗？', lang: 'zh-CN' })
+    expect(FakeAudio.made.map((a) => a.src)).toEqual(['/audio/zh/t/q.mp3', '/audio/zh/t/next.mp3'])
+  })
+
+  it('treats a cancelled browser voice as stopped, not finished', async () => {
+    const { pronounce, stopPronounce } = await import('./audio')
+    const opts = { onEnd: vi.fn(), onStop: vi.fn() }
+    pronounce({ text: 'hello', lang: 'en-US', ...opts })
+    const utterance = speak.mock.calls[0][1] as { onEnd: () => void }
+    stopPronounce()
+    utterance.onEnd() // the browser reports the cancelled utterance as ended
+    expect(opts.onStop).toHaveBeenCalledTimes(1)
+    expect(opts.onEnd).not.toHaveBeenCalled()
+
+    pronounce({ text: 'again', lang: 'en-US', ...opts })
+    ;(speak.mock.calls[1][1] as { onEnd: () => void }).onEnd()
+    expect(opts.onEnd).toHaveBeenCalledTimes(1)
   })
 
   it('never reads a clip cut off before it started with the browser voice', async () => {
