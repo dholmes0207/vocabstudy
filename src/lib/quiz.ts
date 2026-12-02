@@ -1,7 +1,8 @@
 import type { QuizMode, QuizOption, QuizQuestion, Word } from '@/types'
-import { findWordInSentence } from './wordForms'
+import { findWordInSentence, surfaceForms } from './wordForms'
 import { tx } from './i18n'
 import { isPinyinAnswer, matchesPinyin } from './pinyinInput'
+import { isGrammarWord } from './summary'
 
 // ============================================================================
 // Quiz generation. Produces multiple-choice and typing questions, drawing
@@ -25,7 +26,19 @@ function pick<T>(arr: T[]): T {
 const norm = (s: string) => s.trim().toLowerCase()
 
 /**
- * Choose up to `n` distractor words: same posCategory first, then any.
+ * How many neighbours in course order the distractors come from. A pack is in
+ * course order (common words first), so a word's neighbours are words of about
+ * its level: a learner on "like" meets "eat" or "want" as wrong options, not
+ * "withdraw" from the far end of the pack (docs/design/learner-walkthrough.md).
+ */
+export const DISTRACTOR_NEIGHBOURS = 40
+
+/**
+ * Choose up to `n` distractor words: the target's nearest neighbours in `pool`
+ * order with the same posCategory first, then its nearest neighbours of any
+ * kind, then anything left (small pools). A target missing from the pool gets
+ * random ones. `skip` leaves words out altogether, and so are other forms of
+ * the target itself.
  * Distractors are deduplicated by the text that will actually be *displayed*
  * (`displayOf`), including against the correct answer — otherwise words that
  * share a Vietnamese meaning (many do) can produce two identical options.
@@ -34,22 +47,36 @@ function chooseDistractors(
   target: Word,
   pool: Word[],
   n: number,
-  displayOf: (w: Word) => string
+  displayOf: (w: Word) => string,
+  skip: (w: Word) => boolean = () => false
 ): Word[] {
   const seen = new Set<string>([norm(displayOf(target))])
   const out: Word[] = []
+  // Another form of the same word is not wrong: "went" fits "We ___ to the beach"
+  // as well as "go", and "say" sits next to "said".
+  const targetForms = new Set(surfaceForms(target.word, target.posCategory))
+  const targetHead = norm(target.word)
+  const sameWord = (w: Word) =>
+    targetForms.has(norm(w.word)) || surfaceForms(w.word, w.posCategory).includes(targetHead)
   const take = (candidates: Word[]) => {
     for (const w of candidates) {
       if (out.length >= n) break
       const key = norm(displayOf(w))
-      if (seen.has(key)) continue
+      if (seen.has(key) || sameWord(w)) continue
       seen.add(key)
       out.push(w)
     }
   }
-  const others = pool.filter((w) => w.id !== target.id)
-  take(shuffle(others.filter((w) => w.posCategory === target.posCategory)))
-  take(shuffle(others.filter((w) => w.posCategory !== target.posCategory)))
+  const at = pool.findIndex((w) => w.id === target.id)
+  const others = pool
+    .map((w, i) => ({ w, d: at < 0 ? Math.random() : Math.abs(i - at) }))
+    .filter(({ w }) => w.id !== target.id && !skip(w))
+    .sort((a, b) => a.d - b.d)
+    .map(({ w }) => w)
+  const same = others.filter((w) => w.posCategory === target.posCategory)
+  take(shuffle(same.slice(0, DISTRACTOR_NEIGHBOURS)))
+  take(shuffle(others.slice(0, DISTRACTOR_NEIGHBOURS)))
+  take(others)
   return out
 }
 
@@ -130,14 +157,25 @@ export function makeQuestion(word: Word, pool: Word[], mode: QuizMode): QuizQues
     // No sentence to reason from → the closest recall question is picking the
     // English word for the meaning.
     if (!gap) return makeQuestion(word, pool, 'vi-to-en')
-    const distractors = chooseDistractors(word, pool, 3, (w) => w.word)
+    // Little grammar words (a, the, this, of…) often stand in for one another:
+    // "She has ___ book" takes "a", "the" or "this". So a grammar word's gap
+    // gets content words as wrong options, and only one option fits.
+    const distractors = chooseDistractors(
+      word,
+      pool,
+      3,
+      (w) => w.word,
+      isGrammarWord(word) ? isGrammarWord : undefined
+    )
+    // "a / an" offers the form the gap needs ("a"), not both.
+    const shown = word.word.includes('/') ? gap.surface : word.word
     return {
       wordId: word.id,
       mode,
       prompt: gap.gapped,
       hint: word.exampleVi || word.meaning,
       options: shuffle([
-        { text: word.word, correct: true, wordId: word.id },
+        { text: shown, correct: true, wordId: word.id },
         ...distractors.map((d) => ({ text: d.word, correct: false, wordId: d.id })),
       ]),
       answer: word.word,
