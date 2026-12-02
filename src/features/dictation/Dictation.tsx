@@ -21,7 +21,7 @@ import { acceptsPinyin, diffPinyin, isPinyinAnswer } from '@/lib/pinyinInput'
 import { placeToken, shuffledOrder, startOrder, type OrderState } from '@/lib/games'
 import { useNoTyping } from '@/store/noTypingStore'
 import { buzz } from '@/lib/sound'
-import { useT } from '@/lib/i18n'
+import { useT, aOrAn } from '@/lib/i18n'
 import { useTargetLang } from '@/hooks/useTargetLang'
 import SessionComplete from '@/components/SessionComplete'
 import BuildTiles from '@/components/BuildTiles'
@@ -92,7 +92,7 @@ export default function Dictation() {
         <p className="mt-1 text-slate-500">
           {t(
             `Nghe một câu ${L.vi} rồi gõ lại đúng những gì bạn nghe. Luyện tai và chính tả cùng lúc — câu lấy từ những từ bạn đã học.`,
-            `Hear a ${L.en} sentence, then type exactly what you heard. Ear and spelling together — sentences come from words you have learned.`
+            `Hear ${aOrAn(L.en)} sentence, then type exactly what you heard. Ear and spelling together — sentences come from words you have learned.`
           )}
         </p>
       </header>

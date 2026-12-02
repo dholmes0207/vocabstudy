@@ -16,7 +16,7 @@ import { useProvideContext } from '@/store/contextStore'
 import { playCorrect, playWrong } from '@/lib/sound'
 import { celebrate } from '@/lib/confetti'
 import GameShell, { GameResult } from './GameShell'
-import { useT } from '@/lib/i18n'
+import { useT, aOrAn } from '@/lib/i18n'
 import { useTargetLang } from '@/hooks/useTargetLang'
 
 // "Đúng hay sai?": a word and a meaning, is it the right pair? As many as you
@@ -159,7 +159,7 @@ function BlitzRound({ onAgain }: { onAgain: () => void }) {
           <p className="text-slate-600 dark:text-slate-300">
             {t(
               `Mỗi thẻ có một từ ${L.vi} và một nghĩa. Đúng cặp thì bấm ✓, sai thì bấm ✗. ${BLITZ_SECONDS} giây, đúng 5 câu liền thì điểm nhân đôi, sai mất ${BLITZ_PENALTY} giây.`,
-              `Each card shows a ${L.en} word and a meaning. Right pair: ✓. Wrong pair: ✗. ${BLITZ_SECONDS} seconds; five in a row doubles your points, a miss costs ${BLITZ_PENALTY} seconds.`
+              `Each card shows ${aOrAn(L.en)} word and a meaning. Right pair: ✓. Wrong pair: ✗. ${BLITZ_SECONDS} seconds; five in a row doubles your points, a miss costs ${BLITZ_PENALTY} seconds.`
             )}
           </p>
           {best !== null && (

@@ -144,6 +144,11 @@ export function prefetchAudio(urls: (string | undefined | null)[]): void {
 }
 
 let current: HTMLAudioElement | null = null
+/**
+ * Ends the clip that is playing: a paused <audio> fires no "ended", so without
+ * this the button that started it would keep its "playing" ring for good.
+ */
+let endCurrent: (() => void) | null = null
 
 function clampRate(rate: number): number {
   return Math.max(0.5, Math.min(1.5, rate))
@@ -151,11 +156,14 @@ function clampRate(rate: number): number {
 
 /** Stop any in-flight pronunciation (audio file or speech). */
 export function stopPronounce(): void {
+  const end = endCurrent
+  endCurrent = null
   if (current) {
     current.pause()
     current = null
   }
   stopSpeaking()
+  end?.()
 }
 
 export interface PronounceOptions {
@@ -203,6 +211,7 @@ export function pronounce(opts: PronounceOptions): void {
     settled = true
     done()
     if (current === audio) current = null
+    if (endCurrent === end) endCurrent = null
     speak(text, { lang, rate, onStart, onEnd })
   }
   const onPlaying = () => {
@@ -213,9 +222,18 @@ export function pronounce(opts: PronounceOptions): void {
   const onEnded = () => {
     done()
     if (current === audio) current = null
+    if (endCurrent === end) endCurrent = null
     keepReady(audioSrc, audio)
     onEnd?.()
   }
+  // Stopped by the next tap: a pause can make play() reject, which must not
+  // start the browser voice for the clip that was just cut off.
+  const end = () => {
+    settled = true
+    done()
+    onEnd?.()
+  }
+  endCurrent = end
 
   audio.addEventListener('playing', onPlaying)
   audio.addEventListener('ended', onEnded)

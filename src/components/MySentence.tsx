@@ -6,7 +6,7 @@ import { useNotes, useMySentence } from '@/store/notesStore'
 import { useAuth } from '@/store/authStore'
 import { useContextStore } from '@/store/contextStore'
 import HighlightExample from './HighlightExample'
-import { useT } from '@/lib/i18n'
+import { useT, aOrAn } from '@/lib/i18n'
 import { useTargetLang } from '@/hooks/useTargetLang'
 import KeyboardHelp from './KeyboardHelp'
 
@@ -129,7 +129,7 @@ export default function MySentence({ word, lang }: Props) {
           }}
           placeholder={t(
             `Gõ một câu ${L.vi} có từ “${headword}”…`,
-            `Type a ${L.en} sentence with “${headword}”…`
+            `Type ${aOrAn(L.en)} sentence with “${headword}”…`
           )}
           maxLength={200}
           autoCapitalize="sentences"

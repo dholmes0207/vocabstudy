@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { pick, tx } from './i18n'
+import { aOrAn, pick, tx } from './i18n'
 import { useSettings } from '@/store/settingsStore'
 
 describe('i18n', () => {
@@ -14,5 +14,13 @@ describe('i18n', () => {
     useSettings.getState().setUiLang('vi')
     expect(tx('Học', 'Learn')).toBe('Học')
     useSettings.getState().setUiLang('en')
+  })
+})
+
+describe('aOrAn', () => {
+  it('puts "an" before a vowel and "a" before the rest', () => {
+    expect(aOrAn('English')).toBe('an English')
+    expect(aOrAn('Korean')).toBe('a Korean')
+    expect(aOrAn('Chinese')).toBe('a Chinese')
   })
 })
