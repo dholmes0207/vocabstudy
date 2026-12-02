@@ -23,6 +23,12 @@ interface Props {
    *   the word (a lookup row, the back of a flashcard).
    */
   variant?: 'full' | 'compact' | 'details'
+  /**
+   * The extras: common phrases, word family, characters it shares a reading
+   * with. `hide` leaves them out (the light card of the warm-up level), `only`
+   * shows nothing else (its "More about this word" panel).
+   */
+  extras?: 'show' | 'hide' | 'only'
   className?: string
 }
 
@@ -32,9 +38,16 @@ interface Props {
  * its family, and one memory hook. Sections with no data are simply left out,
  * so a pack without the depth fields still renders cleanly.
  */
-export default function WordInsight({ word, ttsLang, variant = 'full', className = '' }: Props) {
-  const full = variant === 'full'
-  const deep = variant !== 'compact'
+export default function WordInsight({
+  word,
+  ttsLang,
+  variant = 'full',
+  extras = 'show',
+  className = '',
+}: Props) {
+  const only = extras === 'only'
+  const full = variant === 'full' && !only
+  const deep = variant !== 'compact' && extras !== 'hide'
   const lang = useSettings((s) => s.currentLang)
   const mine = useMySentence(lang, word.id)
   const t = useT()
@@ -43,7 +56,7 @@ export default function WordInsight({ word, ttsLang, variant = 'full', className
   const exam = examLabelFor(lang, word)
   return (
     <div className={`space-y-4 ${className}`}>
-      {variant === 'details' ? null : full ? (
+      {variant === 'details' || only ? null : full ? (
         <div className="flex flex-col items-center gap-2 text-center">
           <div className="flex items-center gap-1.5">
             <PosBadge category={word.posCategory} raw={word.pos} />
@@ -94,7 +107,7 @@ export default function WordInsight({ word, ttsLang, variant = 'full', className
         </div>
       )}
 
-      {word.exampleEn && (
+      {word.exampleEn && !only && (
         <div className="space-y-1.5 rounded-xl bg-slate-50 p-4 text-left dark:bg-slate-800/60">
           <div className="flex items-start gap-2">
             <SpeakButton
@@ -168,7 +181,7 @@ export default function WordInsight({ word, ttsLang, variant = 'full', className
         </p>
       )}
 
-      {tip && (
+      {tip && !only && (
         <div className="flex gap-2.5 rounded-xl bg-amber-50 p-3.5 text-left text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
           <Lightbulb className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           <p>{tip}</p>

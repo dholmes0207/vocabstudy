@@ -95,6 +95,46 @@ describe('quick lesson (?quick=1)', () => {
   })
 })
 
+describe('the warm-up card (docs/design/learner-walkthrough.md)', () => {
+  const renderQuick = () =>
+    render(
+      <MemoryRouter initialEntries={['/learn?quick=1']}>
+        <Learn />
+      </MemoryRouter>
+    )
+
+  it('teaches "say" before its past form "said"', () => {
+    const order = pack.words.map((w) => w.word)
+    expect(order.indexOf('say')).toBeLessThan(order.indexOf('said'))
+  })
+
+  it('keeps a newcomer’s card light: phrases and "write your own sentence" wait behind "More"', () => {
+    renderQuick()
+    expect(screen.getByRole('heading', { level: 2, name: 'the' })).toBeInTheDocument()
+    expect(screen.getByText('Con chó đang ngủ trên ghế sô-pha.')).toBeVisible()
+    expect(screen.getByText(/Write your own sentence/)).not.toBeVisible()
+    expect(screen.getByText('Common phrases')).not.toBeVisible()
+    fireEvent.click(screen.getByText('More about this word (optional)'))
+    expect(screen.getByText(/Write your own sentence/)).toBeVisible()
+    expect(screen.getByText('Common phrases')).toBeVisible()
+  })
+
+  it('shows the whole card once the warm-up words are behind the learner', () => {
+    for (const w of pack.words.slice(0, 150)) useStudy.getState().recordAnswer('en', w.id, true)
+    // Those 150 were all started today; leave room for five more.
+    const { dailyNewLimit } = useSettings.getState()
+    useSettings.setState({ dailyNewLimit: 200 })
+    try {
+      renderQuick()
+      expect(screen.getByText('1/5')).toBeInTheDocument()
+      expect(screen.queryByText('More about this word (optional)')).not.toBeInTheDocument()
+      expect(screen.getByText(/Write your own sentence/)).toBeVisible()
+    } finally {
+      useSettings.setState({ dailyNewLimit })
+    }
+  })
+})
+
 describe('placement check on the Learn page', () => {
   it('is offered to a new learner', () => {
     renderLearn()

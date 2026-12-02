@@ -830,30 +830,31 @@
       "tip": "Đừng nhầm your (của bạn) với you're (= you are, bạn là): Your phone is here ✓ / You're late ✓."
     },
     {
-      "id": 406,
-      "word": "said",
-      "ipa": "sɛd",
-      "viRead": "SEĐ",
+      "id": 463,
+      "word": "say",
+      "ipa": "seɪ",
+      "viRead": "SÂY",
       "pos": "v.",
       "posCategory": "verb",
-      "meaning": "đã nói (dạng quá khứ của \"say\")",
-      "exampleEn": "She said hello to me.",
-      "exampleVi": "Cô ấy đã chào tôi.",
+      "meaning": "nói, phát biểu",
+      "exampleEn": "What did you say to her?",
+      "exampleVi": "Bạn đã nói gì với cô ấy?",
       "collocations": [
         {
-          "en": "she said",
-          "vi": "cô ấy nói"
+          "en": "say hello",
+          "vi": "chào"
         },
         {
-          "en": "said goodbye",
-          "vi": "đã chào tạm biệt"
+          "en": "say sorry",
+          "vi": "xin lỗi"
         },
         {
-          "en": "he said that…",
-          "vi": "anh ấy nói rằng…"
+          "en": "say goodbye",
+          "vi": "chào tạm biệt"
         }
       ],
-      "tip": "said đọc là 'xét' (/sed/), không đọc 'xây-đ'. say + lời nói (said hello), còn tell + người (told me)."
+      "tip": "say + lời nói (say yes, say thank you); tell + người (tell me). Không nói 'say me' — nói 'tell me' hoặc 'say to me'.",
+      "emoji": "💬"
     },
     {
       "id": 407,
@@ -2411,31 +2412,30 @@
       "emoji": "🤔"
     },
     {
-      "id": 463,
-      "word": "say",
-      "ipa": "seɪ",
-      "viRead": "SÂY",
+      "id": 406,
+      "word": "said",
+      "ipa": "sɛd",
+      "viRead": "SEĐ",
       "pos": "v.",
       "posCategory": "verb",
-      "meaning": "nói, phát biểu",
-      "exampleEn": "What did you say to her?",
-      "exampleVi": "Bạn đã nói gì với cô ấy?",
+      "meaning": "đã nói (dạng quá khứ của \"say\")",
+      "exampleEn": "She said hello to me.",
+      "exampleVi": "Cô ấy đã chào tôi.",
       "collocations": [
         {
-          "en": "say hello",
-          "vi": "chào"
+          "en": "she said",
+          "vi": "cô ấy nói"
         },
         {
-          "en": "say sorry",
-          "vi": "xin lỗi"
+          "en": "said goodbye",
+          "vi": "đã chào tạm biệt"
         },
         {
-          "en": "say goodbye",
-          "vi": "chào tạm biệt"
+          "en": "he said that…",
+          "vi": "anh ấy nói rằng…"
         }
       ],
-      "tip": "say + lời nói (say yes, say thank you); tell + người (tell me). Không nói 'say me' — nói 'tell me' hoặc 'say to me'.",
-      "emoji": "💬"
+      "tip": "said đọc là 'xét' (/sed/), không đọc 'xây-đ'. say + lời nói (said hello), còn tell + người (told me)."
     },
     {
       "id": 464,
