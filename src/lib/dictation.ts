@@ -118,8 +118,8 @@ export const DICTATION_PASS = 0.8
 
 /**
  * Sentences to write down: from words already met (they are fair to ask),
- * 4–12 words long, never the same word twice. Falls back to the first words
- * of the pack for someone who has not studied yet.
+ * 4–12 words long, never the same word twice. Someone who has met fewer
+ * words than a round gets all of theirs, topped up from the pack's first words.
  */
 export function pickDictationRound(
   words: Word[],
@@ -131,14 +131,19 @@ export function pickDictationRound(
     const n = normalizeWords(w.exampleEn).length
     return n >= 4 && n <= 12
   }
-  const met = words.filter((w) => cards[w.id] && fits(w))
-  const pool = met.length >= size ? met : words.filter(fits).slice(0, Math.max(size * 4, 40))
-  const a = [...pool]
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1))
-    ;[a[i], a[j]] = [a[j], a[i]]
+  const shuffled = (pool: Word[]) => {
+    const a = [...pool]
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1))
+      ;[a[i], a[j]] = [a[j], a[i]]
+    }
+    return a
   }
-  return a.slice(0, size)
+  const met = words.filter((w) => cards[w.id] && fits(w))
+  if (met.length >= size) return shuffled(met).slice(0, size)
+  // A newcomer with a few words gets those sentences first, then common ones.
+  const common = words.filter((w) => !cards[w.id] && fits(w)).slice(0, Math.max(size * 4, 40))
+  return [...shuffled(met), ...shuffled(common)].slice(0, size)
 }
 
 /** XP for a finished round, on the same scale as the other practice games. */

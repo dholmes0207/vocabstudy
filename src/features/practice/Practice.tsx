@@ -1,7 +1,15 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Sparkles } from 'lucide-react'
 import { useProvideContext } from '@/store/contextStore'
-import { GROUPS, GROUP_OF, KIND_OF, PRACTICE, entryDesc, type PracticeEntry } from './entries'
+import {
+  GROUP_OF,
+  KIND_OF,
+  PRACTICE,
+  entryDesc,
+  groupsFor,
+  suggestable,
+  type PracticeEntry,
+} from './entries'
 import { useTilt } from '@/hooks/useTilt'
 import { useT } from '@/lib/i18n'
 import { useSettings } from '@/store/settingsStore'
@@ -10,6 +18,7 @@ import { NO_ACTIVITY, useActivity } from '@/store/activityStore'
 import { availableIn } from '@/lib/packContent'
 import { pickDiscovery, practiceRoot } from '@/lib/discover'
 import { today } from '@/lib/date'
+import { useWarmingUp } from '@/hooks/useWarmingUp'
 
 // The "Luyện tập" hub: everything that practises words you have already met,
 // in groups by skill (task 2.4 in docs/PLAN.md), with one suggestion for today
@@ -24,9 +33,10 @@ export default function Practice() {
   const code = useSettings((s) => s.currentLang)
   const seen = useVisited((s) => s.seen)
   const counts = useActivity((s) => s.counts[code] ?? NO_ACTIVITY)
+  const warmingUp = useWarmingUp()
   const entries = PRACTICE.filter((e) => availableIn(e.to, code))
   const suggestion = pickDiscovery(
-    entries.map((e) => practiceRoot(e.to)),
+    suggestable(entries, warmingUp).map((e) => practiceRoot(e.to)),
     seen,
     today()
   )
@@ -68,7 +78,7 @@ export default function Practice() {
         </section>
       )}
 
-      {GROUPS.map((g) => {
+      {groupsFor(warmingUp).map((g) => {
         // Today's suggestion is already on top; listed once, the hub stays short.
         const mine = entries.filter((e) => GROUP_OF[e.to] === g.id && e !== suggested)
         if (!mine.length) return null
