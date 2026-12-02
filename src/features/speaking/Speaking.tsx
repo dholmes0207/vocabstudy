@@ -291,9 +291,7 @@ function SpeakingSession({
   return (
     <div className="mx-auto max-w-xl space-y-5 animate-fade-in">
       <div className="flex items-center justify-between text-sm text-slate-500 dark:text-slate-400">
-        <span>
-          {t(`Từ ${idx + 1}/${words.length}`, `Word ${idx + 1}/${words.length}`)}
-        </span>
+        <span>{t(`Từ ${idx + 1}/${words.length}`, `Word ${idx + 1}/${words.length}`)}</span>
         <span>✅ {passedCount}</span>
       </div>
       <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
