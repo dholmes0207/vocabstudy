@@ -16,7 +16,7 @@ import ReminderSetup from '@/components/ReminderSetup'
 import { useUsageConsent } from '@/hooks/useUsageConsent'
 import { Row, Section, Segmented, Toggle } from './ui'
 import { AccountSection, DeleteAccountRow } from './AccountSection'
-import { useT } from '@/lib/i18n'
+import { useT, useUiLang, voiceLabel } from '@/lib/i18n'
 import { useTargetLang } from '@/hooks/useTargetLang'
 
 // Options carry both languages: [value, Vietnamese, English].
@@ -54,6 +54,7 @@ const STRICTNESS_OPTIONS = [
 export default function SettingsPage() {
   const pack = useData((s) => s.pack)!
   const audioVoices = useData((s) => s.audioVoices)
+  const lang = useUiLang()
   const settings = useSettings()
   const [usageOn, setUsageOn, usageBlocked] = useUsageConsent()
   const user = useAuth((s) => s.user)
@@ -337,7 +338,7 @@ export default function SettingsPage() {
               >
                 {audioVoices.map((v) => (
                   <option key={v.key} value={v.key}>
-                    {v.label}
+                    {voiceLabel(v.label, lang)}
                   </option>
                 ))}
               </select>

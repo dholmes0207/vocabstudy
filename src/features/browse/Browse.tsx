@@ -16,7 +16,7 @@ import { wordAudio } from '@/lib/audio'
 import { useProvideContext } from '@/store/contextStore'
 import { useT, useUiLang, aOrAn } from '@/lib/i18n'
 import { useTargetLang } from '@/hooks/useTargetLang'
-import { matchesQuery } from '@/lib/search'
+import { matchesQuery, searchRank } from '@/lib/search'
 
 const PAGE_SIZE = 24
 
@@ -54,13 +54,15 @@ export default function Browse() {
 
   const filtered = useMemo(() => {
     // The pack is stored in learning order (most common words first); a lookup
-    // screen wants the alphabet instead.
+    // screen wants the alphabet instead, with the best matches of a search first.
     const list = pack.words.filter((w) => {
       if (pos !== 'all' && w.posCategory !== pos) return false
       if (phaseFilter !== 'all' && phaseOf(cards[w.id]) !== phaseFilter) return false
       return matchesQuery(w, query)
     })
-    return list.sort((x, y) => x.word.localeCompare(y.word, 'en'))
+    return list.sort(
+      (x, y) => searchRank(x, query) - searchRank(y, query) || x.word.localeCompare(y.word, 'en')
+    )
   }, [pack.words, query, pos, phaseFilter, cards])
 
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
@@ -180,7 +182,7 @@ export default function Browse() {
 
       <p className="text-sm text-slate-500 dark:text-slate-400">
         {filtered.length} {t('kết quả', filtered.length === 1 ? 'result' : 'results')}
-        {filtered.length > PAGE_SIZE ? ` · trang ${safePage + 1}/${pageCount}` : ''}
+        {filtered.length > PAGE_SIZE ? ` · ${t('trang', 'page')} ${safePage + 1}/${pageCount}` : ''}
       </p>
 
       {/* Results */}

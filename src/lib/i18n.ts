@@ -34,3 +34,15 @@ export function useUiLang(): UiLang {
 export function aOrAn(word: string): string {
   return `${/^[aeiou]/i.test(word) ? 'an' : 'a'} ${word}`
 }
+
+/** The recorded voices are labelled in Vietnamese ("Aria — Nữ (Mỹ)"); the English interface says "Female (US)". */
+const VOICE_WORDS_EN: [RegExp, string][] = [
+  [/— Nữ \(/u, '— Female ('],
+  [/— Nam \(/u, '— Male ('],
+  [/\(Mỹ\)/u, '(US)'],
+  [/\(Phổ thông\)/u, '(Mandarin)'],
+]
+
+export function voiceLabel(label: string, lang: UiLang): string {
+  return lang === 'vi' ? label : VOICE_WORDS_EN.reduce((s, [re, en]) => s.replace(re, en), label)
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Word } from '@/types'
-import { foldText, matchesQuery } from './search'
+import { foldText, matchesQuery, searchRank } from './search'
 
 const word = (over: Partial<Word>): Word => ({
   id: 1,
@@ -49,5 +49,26 @@ describe('matchesQuery', () => {
   it('does not search the respelling of an English word', () => {
     expect(matchesQuery(word({}), 'lau')).toBe(false)
     expect(matchesQuery(word({}), 'hel')).toBe(true)
+  })
+})
+
+describe('searchRank', () => {
+  const rank = (w: string, q: string, meaning = 'nghĩa') =>
+    searchRank(word({ word: w, meaning }), q)
+
+  it('puts the headword itself first, then words that start with the query', () => {
+    expect(rank('went', 'went')).toBe(0)
+    expect(rank('a / an', 'an')).toBe(0)
+    expect(rank('went', 'wen')).toBe(1)
+    expect(rank('twenty', 'went')).toBe(2)
+    expect(rank('improve', 'cải thiện', 'cải thiện')).toBe(3)
+  })
+
+  it('lists went before twenty for "went"', () => {
+    const list = ['twenty', 'went'].map((w) => word({ word: w }))
+    list.sort(
+      (x, y) => searchRank(x, 'went') - searchRank(y, 'went') || x.word.localeCompare(y.word)
+    )
+    expect(list.map((w) => w.word)).toEqual(['went', 'twenty'])
   })
 })
