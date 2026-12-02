@@ -210,13 +210,13 @@ function wait(ms: number, cancelled: () => boolean): Promise<void> {
 function playClip(opts: Parameters<typeof pronounce>[0], maxMs: number): Promise<void> {
   return new Promise((resolve) => {
     const t = setTimeout(resolve, maxMs)
-    pronounce({
-      ...opts,
-      onEnd: () => {
-        clearTimeout(t)
-        resolve()
-      },
-    })
+    const settle = () => {
+      clearTimeout(t)
+      resolve()
+    }
+    // Cut off (pause, skip) counts as over too; the playlist then checks
+    // whether its run was cancelled.
+    pronounce({ ...opts, onEnd: settle, onStop: settle })
   })
 }
 
