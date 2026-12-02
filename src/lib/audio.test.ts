@@ -81,6 +81,48 @@ describe('prefetchAudio + pronounce', () => {
     expect(speak).toHaveBeenCalledWith('Hello there.', expect.objectContaining({ lang: 'en-US' }))
   })
 
+  it('ends the clip it cuts off, so the first button stops showing "playing"', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('', { status: 200 }))
+    )
+    const { pronounce } = await import('./audio')
+    const first = { onStart: vi.fn(), onEnd: vi.fn() }
+    pronounce({ audioSrc: '/audio/en/aria/t/a.mp3', text: 'the sun', lang: 'en-US', ...first })
+    FakeAudio.made[0].emit('playing')
+    expect(first.onStart).toHaveBeenCalledTimes(1)
+
+    const second = { onEnd: vi.fn() }
+    pronounce({
+      audioSrc: '/audio/en/aria/t/b.mp3',
+      text: 'the first time',
+      lang: 'en-US',
+      ...second,
+    })
+    expect(first.onEnd).toHaveBeenCalledTimes(1)
+    expect(second.onEnd).not.toHaveBeenCalled()
+    FakeAudio.made[1].emit('ended')
+    expect(second.onEnd).toHaveBeenCalledTimes(1)
+    expect(first.onEnd).toHaveBeenCalledTimes(1)
+  })
+
+  it('never reads a clip cut off before it started with the browser voice', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('', { status: 200 }))
+    )
+    const { pronounce, stopPronounce } = await import('./audio')
+    let reject: (e: Error) => void = () => {}
+    vi.spyOn(FakeAudio.prototype, 'play').mockImplementationOnce(
+      () => new Promise((_, r) => (reject = r))
+    )
+    pronounce({ audioSrc: '/audio/en/aria/t/c.mp3', text: 'in the morning', lang: 'en-US' })
+    stopPronounce()
+    reject(new Error('The play() request was interrupted by a call to pause().'))
+    await flush()
+    expect(speak).not.toHaveBeenCalled()
+  })
+
   it('fetches nothing ahead when the learner saves data', async () => {
     const fetch = vi.fn(async () => new Response('', { status: 200 }))
     vi.stubGlobal('fetch', fetch)

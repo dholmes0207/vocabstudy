@@ -8,7 +8,7 @@ import { preCheckInput } from '@/lib/ai/guardrail'
 import { suggestQuestions } from '@/lib/ai/suggestions'
 import { quotaHint } from '@/lib/quota'
 import Markdown from '@/components/Markdown'
-import { useT, useUiLang } from '@/lib/i18n'
+import { useT, useUiLang, aOrAn } from '@/lib/i18n'
 import { useSettings } from '@/store/settingsStore'
 import { useTargetLang } from '@/hooks/useTargetLang'
 
@@ -207,7 +207,7 @@ export default function TutorChat({ level, onClose }: { level: number; onClose?:
               }
             }}
             rows={1}
-            placeholder={t(`Hỏi về một từ ${L.vi}…`, `Ask about a ${L.en} word…`)}
+            placeholder={t(`Hỏi về một từ ${L.vi}…`, `Ask about ${aOrAn(L.en)} word…`)}
             className="max-h-28 min-h-[2.75rem] flex-1 resize-none rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-[15px] outline-none focus:border-brand-500 dark:border-slate-700 dark:bg-slate-900"
           />
           <button

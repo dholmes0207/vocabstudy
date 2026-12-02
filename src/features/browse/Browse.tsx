@@ -14,7 +14,7 @@ import WordInsight from '@/components/WordInsight'
 import MySentence from '@/components/MySentence'
 import { wordAudio } from '@/lib/audio'
 import { useProvideContext } from '@/store/contextStore'
-import { useT, useUiLang } from '@/lib/i18n'
+import { useT, useUiLang, aOrAn } from '@/lib/i18n'
 import { useTargetLang } from '@/hooks/useTargetLang'
 import { matchesQuery } from '@/lib/search'
 
@@ -121,7 +121,7 @@ export default function Browse() {
           aria-label={t('Tìm kiếm từ vựng', 'Search words')}
           placeholder={t(
             `Tìm theo từ ${L.vi} hoặc nghĩa tiếng Việt…`,
-            `Search a ${L.en} word or a Vietnamese meaning…`
+            `Search ${aOrAn(L.en)} word or a Vietnamese meaning…`
           )}
           className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-11 pr-4 outline-none focus:border-brand-500 dark:border-slate-700 dark:bg-slate-900"
         />

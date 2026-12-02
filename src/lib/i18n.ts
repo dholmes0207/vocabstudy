@@ -29,3 +29,8 @@ export function useT(): (vi: string, en: string) => string {
 export function useUiLang(): UiLang {
   return useSettings((s) => s.uiLang)
 }
+
+/** "a Korean word" but "an English word": the article English puts before `word`. */
+export function aOrAn(word: string): string {
+  return `${/^[aeiou]/i.test(word) ? 'an' : 'a'} ${word}`
+}
