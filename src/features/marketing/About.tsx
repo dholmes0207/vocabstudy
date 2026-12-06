@@ -176,7 +176,7 @@ export default function About() {
       <section className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-2">
         {values.map((v) => (
           <div key={v.title} className="card p-6">
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-violet-600 text-white shadow-md">
+            <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-700 text-white">
               <v.icon className="h-5 w-5" />
             </span>
             <h2 className="mt-4 text-lg font-bold">{v.title}</h2>
