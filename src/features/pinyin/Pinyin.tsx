@@ -221,7 +221,11 @@ function TonePairs() {
             <tr>
               <th className="w-7" />
               {cols.map((b) => (
-                <th key={b} scope="col" className="text-xs font-semibold text-slate-500">
+                <th
+                  key={b}
+                  scope="col"
+                  className="text-xs font-semibold text-slate-500 dark:text-slate-400"
+                >
                   {b === 5 ? t('nhẹ', 'neutral') : b}
                 </th>
               ))}
@@ -230,7 +234,10 @@ function TonePairs() {
           <tbody>
             {[1, 2, 3, 4].map((a) => (
               <tr key={a}>
-                <th scope="row" className="text-xs font-semibold text-slate-500">
+                <th
+                  scope="row"
+                  className="text-xs font-semibold text-slate-500 dark:text-slate-400"
+                >
                   {a}
                 </th>
                 {cols.map((b) => {
@@ -258,7 +265,7 @@ function TonePairs() {
                           )}
                         </button>
                       ) : (
-                        <span className="text-slate-500">—</span>
+                        <span className="text-slate-500 dark:text-slate-400">—</span>
                       )}
                     </td>
                   )

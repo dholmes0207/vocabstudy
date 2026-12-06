@@ -104,7 +104,7 @@ function StoryList({ pack }: { pack: ReadingPack }) {
         <h1 className="text-2xl font-extrabold tracking-tight">
           <span className="text-aurora">{t('Đọc truyện ngắn', 'Short stories')}</span>
         </h1>
-        <p className="mt-1 text-slate-500">
+        <p className="mt-1 text-slate-500 dark:text-slate-400">
           {t(
             `Truyện ngắn bằng ${L.vi} dễ hiểu. Chạm vào một từ để xem nghĩa, mở bản dịch khi cần, rồi trả lời vài câu hỏi.`,
             `Short stories in easy ${L.en}. Tap a word to see its meaning, open the translation when you need it, then answer a few questions.`
@@ -523,7 +523,7 @@ function StoryView({ story, next }: { story: Story; next?: Story }) {
                   {gloss.word}
                 </p>
                 {gloss.viRead && (
-                  <p className="text-sm text-slate-500">
+                  <p className="text-sm text-slate-500 dark:text-slate-400">
                     {readLabel} <b>{gloss.viRead}</b>
                   </p>
                 )}

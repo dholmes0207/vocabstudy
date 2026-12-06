@@ -125,7 +125,7 @@ export default function SpeakAloud({
                   {ex.read && (
                     <p className="text-sm text-slate-600 dark:text-slate-300">{ex.read}</p>
                   )}
-                  <p className="text-sm text-slate-500">{ex.vi}</p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">{ex.vi}</p>
                 </div>
                 {supported && (
                   <button

@@ -170,7 +170,9 @@ export function QuestionList({
                           : 'border-slate-200 hover:border-brand-400 hover:bg-brand-50 dark:border-slate-700 dark:hover:bg-slate-800'
                     }`}
                   >
-                    <span className="font-mono text-xs text-slate-500">({LETTERS[i]})</span>
+                    <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
+                      ({LETTERS[i]})
+                    </span>
                     <span className="flex-1">{o}</span>
                     {state === 'right' && <Check className="h-4 w-4 shrink-0" aria-hidden="true" />}
                     {state === 'wrong' && <X className="h-4 w-4 shrink-0" aria-hidden="true" />}

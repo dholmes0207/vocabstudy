@@ -236,7 +236,9 @@ export default function Learn() {
               </li>
             ))}
             {saved.length > SAVED_SHOWN && (
-              <li className="chip text-slate-500">+{saved.length - SAVED_SHOWN}</li>
+              <li className="chip text-slate-500 dark:text-slate-400">
+                +{saved.length - SAVED_SHOWN}
+              </li>
             )}
           </ul>
           <button

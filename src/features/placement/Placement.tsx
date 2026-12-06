@@ -52,7 +52,7 @@ export default function Placement() {
         <h1 className="text-2xl font-extrabold tracking-tight">
           <span className="text-aurora">{t('Kiểm tra trình độ', 'Placement check')}</span>
         </h1>
-        <p className="mt-1 text-slate-500">
+        <p className="mt-1 text-slate-500 dark:text-slate-400">
           {t(
             `Khoảng 3 phút để biết bạn đã nắm chắc những từ ${lang.vi} nào, để bài Học bắt đầu đúng chỗ thay vì từ con số 0.`,
             `About 3 minutes to find which ${lang.en} words you already know well, so Learn starts at the right place instead of from zero.`
@@ -152,7 +152,7 @@ function Quiz({
             />
           ))}
         </div>
-        <span className="text-sm font-medium tabular-nums text-slate-500">
+        <span className="text-sm font-medium tabular-nums text-slate-500 dark:text-slate-400">
           {t(`Mức ${band + 1}/${bands.length}`, `Level ${band + 1}/${bands.length}`)}
         </span>
       </div>
@@ -164,7 +164,7 @@ function Quiz({
         <div>
           <p className="break-words text-4xl font-bold">{q.prompt}</p>
           {word.viRead && (
-            <p className="mt-2 text-sm text-slate-500">
+            <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
               {readLabel} <b>{word.viRead}</b>
             </p>
           )}
