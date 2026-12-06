@@ -137,7 +137,8 @@ export default function Speaking() {
                 onClick={() => setScope('learned')}
                 disabled={noLearned}
               >
-                {t('Đã học', 'Learned')} <span className="opacity-60">({learnedWords.length})</span>
+                {t('Đã học', 'Learned')}{' '}
+                <span className="font-normal">({learnedWords.length})</span>
               </Segment>
               <Segment
                 active={scope === 'hard'}
@@ -145,10 +146,10 @@ export default function Speaking() {
                 disabled={hardWords.length === 0}
               >
                 {t('Hay sai', 'Often missed')}{' '}
-                <span className="opacity-60">({hardWords.length})</span>
+                <span className="font-normal">({hardWords.length})</span>
               </Segment>
               <Segment active={scope === 'all'} onClick={() => setScope('all')}>
-                {t('Toàn bộ', 'All')} <span className="opacity-60">({pack.words.length})</span>
+                {t('Toàn bộ', 'All')} <span className="font-normal">({pack.words.length})</span>
               </Segment>
             </div>
           </Field>

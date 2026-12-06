@@ -324,7 +324,7 @@ function FilterChip({
       className={`chip gap-1.5 border px-3 py-1.5 text-sm transition ${
         active
           ? 'border-brand-500 bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-200'
-          : `border-slate-200 text-slate-500 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800 ${subtle ? '' : ''}`
+          : `border-slate-200 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 ${subtle ? '' : ''}`
       }`}
     >
       {children}

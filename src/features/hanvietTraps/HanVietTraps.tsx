@@ -82,7 +82,7 @@ function HanVietTrapsView() {
             </div>
             <p className="text-sm">
               <b className="text-brand-700 dark:text-brand-300">{it.hv}</b>{' '}
-              <span className="text-slate-400 line-through dark:text-slate-500">
+              <span className="text-slate-500 line-through dark:text-slate-400">
                 {t(...it.trap)}
               </span>
             </p>
