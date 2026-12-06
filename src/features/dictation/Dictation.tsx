@@ -291,7 +291,7 @@ export function DictationRound({
       <div className="mb-5 flex items-center gap-3">
         <button
           onClick={onExit}
-          className="btn-ghost h-8 shrink-0 gap-1 !px-2 text-xs text-slate-500"
+          className="btn-ghost h-8 shrink-0 gap-1 !px-2 text-xs text-slate-500 dark:text-slate-400"
           aria-label={t('Kết thúc phiên', 'End session')}
         >
           <LogOut className="h-4 w-4" /> {t('Thoát', 'Exit')}
@@ -366,7 +366,7 @@ export function DictationRound({
             )}
             <div className="flex flex-col items-start gap-1">
               {showHint ? (
-                <p className="text-sm text-slate-500">💡 {item.vi}</p>
+                <p className="text-sm text-slate-500 dark:text-slate-400">💡 {item.vi}</p>
               ) : (
                 <button
                   type="button"
@@ -379,7 +379,7 @@ export function DictationRound({
               {/* Chinese is typed through a pinyin keyboard: the reading is the real help. */}
               {item.read &&
                 (showRead ? (
-                  <p className="text-sm text-slate-500">🔤 {item.read}</p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">🔤 {item.read}</p>
                 ) : (
                   <button
                     type="button"
@@ -440,7 +440,7 @@ export function DictationRound({
                 </>
               )}
               <br />
-              <span className="text-slate-500">{item.vi}</span>
+              <span className="text-slate-500 dark:text-slate-400">{item.vi}</span>
             </p>
           </div>
         )}

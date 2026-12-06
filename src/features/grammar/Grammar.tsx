@@ -103,7 +103,7 @@ function UnitList({ pack }: { pack: GrammarPack }) {
           <span className="text-aurora">{t('Ngữ pháp căn bản', 'Grammar basics')}</span>{' '}
           <span aria-hidden="true">📐</span>
         </h1>
-        <p className="mt-1 text-slate-500">
+        <p className="mt-1 text-slate-500 dark:text-slate-400">
           {t(
             `Những cấu trúc dùng hằng ngày, giải thích bằng tiếng Việt dễ hiểu. Đạt ${PASS_SCORE}% là xong một bài — đã xong ${passed}/${pack.units.length} bài.`,
             `The structures you use every day, explained simply. Score ${PASS_SCORE}% to complete a lesson — ${passed}/${pack.units.length} done.`

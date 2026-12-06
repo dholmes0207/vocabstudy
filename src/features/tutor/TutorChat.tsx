@@ -164,7 +164,7 @@ export default function TutorChat({ level, onClose }: { level: number; onClose?:
           <p className="text-center text-xs text-amber-700 dark:text-amber-400">⏳ {quotaNote}</p>
         )}
         {loading && (
-          <div className="flex items-center gap-2 text-slate-500">
+          <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400">
             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-100 text-brand-600 dark:bg-brand-950 dark:text-brand-300">
               <Bot className="h-4 w-4" />
             </span>
@@ -175,7 +175,7 @@ export default function TutorChat({ level, onClose }: { level: number; onClose?:
         )}
         {messages.length === 0 && !loading && configured && (
           <div className="pt-1">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               {t('Gợi ý câu hỏi', 'Suggested questions')}
             </p>
             <div className="flex flex-wrap gap-2">
