@@ -119,7 +119,7 @@ function PathView({ code, levels }: { code: string; levels: PathLevel[] }) {
       {current && (
         <section
           aria-label={t('Bước tiếp theo', 'Next step')}
-          className={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${current.level.tone} p-5 text-white shadow-lg`}
+          className="relative overflow-hidden rounded-3xl bg-brand-800 p-5 text-white"
         >
           <p className="text-sm font-semibold uppercase tracking-wide text-white/80">
             {t(
@@ -148,7 +148,7 @@ function PathView({ code, levels }: { code: string; levels: PathLevel[] }) {
                   {step.step.icon}
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
+                  <span className="block text-xs font-semibold uppercase text-slate-600">
                     {t('Làm tiếp', 'Continue')}
                   </span>
                   <span className="block truncate font-bold">{t(...step.step.title)}</span>
@@ -171,7 +171,7 @@ function PathView({ code, levels }: { code: string; levels: PathLevel[] }) {
         {/* The trail between the medals. */}
         <span
           aria-hidden="true"
-          className="absolute bottom-6 left-7 top-6 w-1 rounded-full bg-gradient-to-b from-emerald-300 via-amber-300 to-fuchsia-400 opacity-40"
+          className="absolute bottom-6 left-7 top-6 w-1 rounded-full bg-stone-200 dark:bg-slate-700"
         />
         {states.map((s) => (
           <LevelRow
@@ -201,17 +201,17 @@ function QuestCard({ code, states }: { code: string; states: readonly LevelState
       className={`card flex items-center gap-3 border-2 p-4 ${
         done
           ? 'border-emerald-300 bg-emerald-50 dark:border-emerald-500/50 dark:bg-emerald-950/40'
-          : 'border-dashed border-sky-300 dark:border-sky-500/50'
+          : 'border-dashed border-brand-300 dark:border-brand-700'
       }`}
     >
       <span
-        className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-sky-100 text-2xl dark:bg-sky-950"
+        className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-50 text-2xl dark:bg-brand-950"
         aria-hidden="true"
       >
         {quest.claimed ? '🎉' : done ? '🎁' : step.icon}
       </span>
       <div className="min-w-0 flex-1">
-        <p className="text-xs font-semibold uppercase tracking-wide text-sky-700 dark:text-sky-300">
+        <p className="text-xs font-semibold uppercase tracking-wide text-brand-700 dark:text-brand-300">
           {t('Nhiệm vụ hôm nay', 'Today’s quest')} · +{QUEST_XP} XP
         </p>
         <p className="font-bold">{t(...step.title)}</p>
@@ -269,7 +269,7 @@ function LevelRow({
         aria-hidden="true"
         className={`absolute left-0 top-1 grid h-14 w-14 place-items-center rounded-full text-2xl shadow-md ring-4 ${
           current ? 'ring-amber-300 dark:ring-amber-400' : 'ring-white dark:ring-slate-900'
-        } ${unlocked ? `bg-gradient-to-br ${level.tone}` : 'bg-slate-200 grayscale dark:bg-slate-700'}`}
+        } ${unlocked ? 'bg-brand-600' : 'bg-slate-200 grayscale dark:bg-slate-700'}`}
       >
         {unlocked ? level.icon : <Lock className="h-6 w-6 text-slate-500 dark:text-slate-400" />}
         {complete && (
@@ -301,7 +301,7 @@ function LevelRow({
                 </span>
               )}
               {level.soon && (
-                <span className="rounded-full bg-fuchsia-100 px-2 py-0.5 text-xs font-semibold text-fuchsia-700 dark:bg-fuchsia-950 dark:text-fuchsia-200">
+                <span className="rounded-full bg-brand-100 px-2 py-0.5 text-xs font-semibold text-brand-700 dark:bg-brand-950 dark:text-brand-200">
                   {t('Đang mở rộng', 'Growing')}
                 </span>
               )}
@@ -427,7 +427,7 @@ function Bar({ ratio, light, thin }: { ratio: number; light?: boolean; thin?: bo
     >
       <span
         className={`block h-full rounded-full transition-all duration-700 ${
-          light ? 'bg-white' : 'bg-gradient-to-r from-emerald-400 to-sky-500'
+          light ? 'bg-white' : 'bg-brand-500'
         }`}
         style={{ width: `${Math.round(Math.min(1, ratio) * 100)}%` }}
       />

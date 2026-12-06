@@ -50,7 +50,7 @@ export default function AssistantFab() {
               ? t('Trợ lý AI học từ vựng', 'AI vocabulary tutor')
               : t('Trợ lý AI — cần đăng nhập', 'AI tutor — sign in required')
           }
-          className="fixed bottom-6 right-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg shadow-brand-600/30 transition hover:scale-105 active:scale-95 lg:flex"
+          className="fixed bottom-6 right-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg shadow-brand-600/30 transition hover:scale-105 active:scale-95 lg:flex"
         >
           <Bot className="h-7 w-7" />
           {/* "Online" dot only when the assistant is actually usable (logged in),
@@ -73,7 +73,7 @@ export default function AssistantFab() {
           <div className="fixed inset-x-0 bottom-0 z-50 flex h-[85dvh] flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl ring-1 ring-black/5 origin-bottom animate-chat-in dark:border-slate-800 dark:bg-slate-900 lg:inset-x-auto lg:bottom-6 lg:right-6 lg:h-[min(85vh,42rem)] lg:w-[24rem] lg:rounded-2xl lg:origin-bottom-right">
             {/* Header */}
             <div className="flex items-center gap-3 border-b border-slate-200 p-3 dark:border-slate-800">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-600 text-white">
                 <Bot className="h-5 w-5" />
               </span>
               <div className="min-w-0 flex-1">
@@ -123,7 +123,7 @@ export function AssistantHeaderButton() {
           ? t('Mở trợ lý AI', 'Open AI tutor')
           : t('Trợ lý AI (cần đăng nhập)', 'AI tutor (sign in required)')
       }
-      className="relative grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-sm active:scale-95 lg:hidden"
+      className="relative grid h-9 w-9 place-items-center rounded-full bg-brand-600 text-white shadow-sm active:scale-95 lg:hidden"
     >
       <Bot className="h-5 w-5" />
       {user && (

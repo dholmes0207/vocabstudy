@@ -43,9 +43,7 @@ function Medals({ code, levels }: { code: string; levels: PathLevel[] }) {
                 aria-label={label}
                 title={label}
                 className={`relative grid h-14 w-14 place-items-center rounded-full text-2xl shadow ${
-                  lit
-                    ? `bg-gradient-to-br ${s.level.tone}`
-                    : 'bg-slate-100 opacity-50 grayscale dark:bg-slate-800'
+                  lit ? 'bg-brand-700' : 'bg-slate-100 opacity-50 grayscale dark:bg-slate-800'
                 }`}
               >
                 {s.level.icon}

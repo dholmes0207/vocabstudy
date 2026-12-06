@@ -149,7 +149,7 @@ export default function HskkRound({
       {top}
       <div className="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-red-500 to-amber-500 transition-all"
+          className="h-full rounded-full bg-brand-500 transition-all"
           style={{ width: `${(idx / items.length) * 100}%` }}
         />
       </div>

@@ -54,7 +54,7 @@ function RoleplayView({ code }: { code: RoleplayPack }) {
           type="checkbox"
           checked={challenge}
           onChange={(e) => setChallenge(e.target.checked)}
-          className="h-5 w-5 accent-fuchsia-600"
+          className="h-5 w-5 accent-brand-600"
         />
         <span>
           <span className="block font-bold">🔥 {t('Chế độ thử thách', 'Challenge mode')}</span>

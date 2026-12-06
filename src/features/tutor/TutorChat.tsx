@@ -240,7 +240,7 @@ function Bubble({
         className={`grid h-8 w-8 shrink-0 place-items-center rounded-full shadow-sm ${
           isUser
             ? 'bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-200'
-            : 'bg-gradient-to-br from-brand-500 to-brand-700 text-white'
+            : 'bg-brand-600 text-white'
         }`}
       >
         {isUser ? <User2 className="h-4 w-4" /> : <Bot className="h-4 w-4" />}
@@ -286,7 +286,7 @@ function LoginPrompt({ onClose }: { onClose?: () => void }) {
   return (
     <div className="grid h-full place-items-center p-6 text-center">
       <div>
-        <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow">
+        <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-brand-600 text-white shadow">
           <Bot className="h-7 w-7" />
         </span>
         <h2 className="mt-4 text-lg font-bold">
@@ -311,7 +311,7 @@ function NotConfigured({ admin, onClose }: { admin: boolean; onClose?: () => voi
   return (
     <div className="grid h-full place-items-center p-6 text-center">
       <div>
-        <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow">
+        <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-brand-600 text-white shadow">
           <Bot className="h-7 w-7" />
         </span>
         <h2 className="mt-4 text-lg font-bold">

@@ -122,7 +122,7 @@ export default function TfngRound({
         </button>
         <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-rose-500 to-fuchsia-600 transition-all"
+            className="h-full rounded-full bg-brand-500 transition-all"
             style={{ width: `${((idx + (picked ? 1 : 0)) / total) * 100}%` }}
           />
         </div>

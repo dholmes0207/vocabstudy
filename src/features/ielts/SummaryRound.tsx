@@ -78,7 +78,7 @@ export default function SummaryRound({
         </div>
       </details>
 
-      <section className="card space-y-4 border-2 border-violet-200 p-5 dark:border-violet-500/40">
+      <section className="card space-y-4 border-2 border-brand-200 p-5 dark:border-brand-500/40">
         <GapFill task={sm} state={gaps} checked={checked} />
       </section>
 

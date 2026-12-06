@@ -201,7 +201,7 @@ function TopicView({ topic, pack }: { topic: PhraseTopic; pack: PhrasePack }) {
       </Link>
 
       <header className="card flex flex-wrap items-center gap-4 p-5">
-        <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-violet-600 text-3xl shadow-md">
+        <span className="grid h-14 w-14 place-items-center rounded-2xl bg-brand-600 text-3xl shadow-md">
           {topic.emoji}
         </span>
         <div className="min-w-0 flex-1">
@@ -404,7 +404,7 @@ function PhrasePractice({
           <div className="flex flex-col items-center gap-2 py-2">
             <button
               onClick={() => play(q.phrase, rate, ttsLang)}
-              className="grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-violet-600 text-white shadow-lg transition hover:scale-105 active:scale-95"
+              className="grid h-20 w-20 place-items-center rounded-full bg-brand-600 text-white shadow-lg transition hover:scale-105 active:scale-95"
               aria-label={t('Nghe lại', 'Play again')}
             >
               <Volume2 className="h-9 w-9" />

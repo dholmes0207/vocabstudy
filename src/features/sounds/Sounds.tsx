@@ -169,7 +169,7 @@ function Lesson({
   return (
     <section className="card p-5">
       <div className="flex items-center gap-3">
-        <span className="rounded-lg bg-gradient-to-br from-brand-500 to-violet-600 px-2.5 py-1 font-mono text-sm font-bold text-white">
+        <span className="rounded-lg bg-brand-600 px-2.5 py-1 font-mono text-sm font-bold text-white">
           {lesson.symbol}
         </span>
         <h2 className="text-lg font-bold">{text.title}</h2>

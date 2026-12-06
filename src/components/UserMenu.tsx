@@ -57,7 +57,7 @@ export default function UserMenu() {
         onClick={() => setOpen((o) => !o)}
         className={
           user
-            ? 'relative grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-violet-600 font-bold text-white shadow-md shadow-brand-600/30'
+            ? 'relative grid h-9 w-9 place-items-center rounded-full bg-brand-600 font-bold text-white shadow-md shadow-brand-600/30'
             : 'grid h-9 w-9 place-items-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
         }
         aria-label={
