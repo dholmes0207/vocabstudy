@@ -19,7 +19,7 @@ export function celebrate(power = 1): void {
   ctx.scale(dpr, dpr)
   document.body.appendChild(canvas)
 
-  const colors = ['#337dff', '#22c55e', '#f59e0b', '#ef4444', '#a855f7', '#ec4899']
+  const colors = ['#11735a', '#22c55e', '#f59e0b', '#ef4444', '#b83a1e', '#fde68a']
   const count = Math.round(140 * power)
   const parts = Array.from({ length: count }, () => ({
     x: W / 2 + (Math.random() - 0.5) * W * 0.4,

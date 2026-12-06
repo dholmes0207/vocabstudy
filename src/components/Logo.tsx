@@ -2,7 +2,7 @@ import { useId } from 'react'
 
 // The VocaStudy mark (docs/design/brand.md): a speech bubble — words are for
 // speaking — holding a "V" that doubles as a tick, with a spark from the
-// app's night sky. public/favicon.svg and the PNG icons are drawn from the
+// app's night sky. Deep jade since docs/design/visual-refresh.md. public/favicon.svg and the PNG icons are drawn from the
 // same geometry (scripts/make_brand_assets.mjs).
 
 export function LogoMark({ className = 'h-9 w-9' }: { className?: string }) {
@@ -12,8 +12,8 @@ export function LogoMark({ className = 'h-9 w-9' }: { className?: string }) {
     <svg viewBox="0 0 64 64" className={className} role="img" aria-label="VocaStudy">
       <defs>
         <linearGradient id={g} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#337dff" />
-          <stop offset="1" stopColor="#7c3aed" />
+          <stop offset="0" stopColor="#15805f" />
+          <stop offset="1" stopColor="#0f5d4a" />
         </linearGradient>
       </defs>
       <rect width="64" height="64" rx="16" fill={`url(#${g})`} />
@@ -55,7 +55,7 @@ export default function Logo({
         <span
           className={`block font-extrabold tracking-tight ${size === 'lg' ? 'text-xl' : 'text-base'}`}
         >
-          Voca<span className="text-aurora">Study</span>
+          Voca<span className="text-brand-700 dark:text-brand-300">Study</span>
         </span>
         {tagline && (
           <span className="block text-xs text-slate-500 dark:text-slate-400">{tagline}</span>
