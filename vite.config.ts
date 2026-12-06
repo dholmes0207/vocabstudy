@@ -76,22 +76,35 @@ const tailwind: TailwindConfig = {
   theme: {
     extend: {
       colors: {
+        // Deep jade (docs/design/visual-refresh.md): 600 reads 5.8:1 on white.
         brand: {
-          50: '#eef6ff',
-          100: '#d9ebff',
-          200: '#bcdbff',
-          300: '#8ec4ff',
-          400: '#59a2ff',
-          500: '#337dff',
-          600: '#1b5ef5',
-          700: '#1449e1',
-          800: '#173db6',
-          900: '#19388f',
-          950: '#142457',
+          50: '#edf8f4',
+          100: '#d3efe5',
+          200: '#a8ddcb',
+          300: '#72c4aa',
+          400: '#3ea888',
+          500: '#1d8b6c',
+          600: '#11735a',
+          700: '#0f5d4a',
+          800: '#0e4b3c',
+          900: '#0c3d32',
+          950: '#06241d',
         },
+        // Paper and the red of a seal: page background and the rare accent.
+        paper: '#fcfaf6',
+        seal: '#b83a1e',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+        sans: [
+          '"Be Vietnam Pro"',
+          'system-ui',
+          'Segoe UI',
+          'Roboto',
+          'Helvetica',
+          'Arial',
+          'sans-serif',
+        ],
+        display: ['Lora', 'Georgia', '"Times New Roman"', 'serif'],
       },
       keyframes: {
         'fade-in': {

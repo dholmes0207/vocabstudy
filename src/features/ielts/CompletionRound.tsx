@@ -76,7 +76,7 @@ export default function CompletionRound({
       <article className="space-y-3" lang="en">
         {passage.passage.map((para, i) => (
           <p key={i} className="card p-5 leading-relaxed text-slate-700 dark:text-slate-200">
-            <span className="mr-1 rounded bg-slate-100 px-1.5 text-xs font-bold text-slate-500 dark:bg-slate-800">
+            <span className="mr-1 rounded bg-slate-100 px-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 dark:bg-slate-800">
               {letter(i)}
             </span>
             {para}

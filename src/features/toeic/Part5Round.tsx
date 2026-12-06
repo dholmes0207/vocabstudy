@@ -141,7 +141,10 @@ export default function Part5Round({
                       : 'border-slate-200 hover:border-brand-400 hover:bg-brand-50 dark:border-slate-700 dark:hover:bg-slate-800'
                 }`}
               >
-                <span className="font-mono text-xs text-slate-500">({'ABCD'[i]})</span> {o}
+                <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
+                  ({'ABCD'[i]})
+                </span>{' '}
+                {o}
                 {state === 'right' && <Check className="h-5 w-5 shrink-0" aria-hidden="true" />}
                 {state === 'wrong' && <X className="h-5 w-5 shrink-0" aria-hidden="true" />}
               </button>

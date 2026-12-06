@@ -265,7 +265,7 @@ export default function PronounceTrainer({ word, ttsLang, onAttempt, footer }: P
           )}
         </button>
 
-        <p className="text-sm font-medium text-slate-500" aria-live="polite">
+        <p className="text-sm font-medium text-slate-500 dark:text-slate-400" aria-live="polite">
           {listening
             ? t(
                 `Đang nghe… ${(elapsed / 1000).toFixed(1)}s — bấm để dừng`,
@@ -351,7 +351,7 @@ function ScorePanel({ result, target }: { result: PronunciationResult; target: s
         <div className="text-left">
           <span className={`chip ${style.chip}`}>{t(style.label[0], style.label[1])}</span>
           {result.heard && (
-            <p className="mt-1.5 text-sm text-slate-500">
+            <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
               {t('Máy nghe được:', 'It heard:')}{' '}
               <b className="text-slate-700 dark:text-slate-200">{result.heard}</b>
             </p>

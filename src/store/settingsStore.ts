@@ -39,11 +39,12 @@ const DEFAULTS: Settings = {
   speechStrictness: 'normal',
   soundEnabled: true,
   reviewStyle: 'recall',
-  // New fields need no migration: persist merges the saved state over these
-  // defaults, so existing learners simply get the sky switched on.
-  skyEffects: 'auto',
-  snow: true,
-  cursorTrail: true,
+  // Decoration is opt-in (docs/design/visual-refresh.md): the page stays calm.
+  // persist merges saved state over these defaults, so a learner who already
+  // chose a setting keeps it; only new installs start with the effects off.
+  skyEffects: 'off',
+  snow: false,
+  cursorTrail: false,
   dailyGoal: 10,
   uiLang: 'en',
 }
@@ -74,10 +75,25 @@ export const useSettings = create<SettingsState>()(
     }),
     {
       name: 'vocab.settings.v1',
-      version: 1,
+      version: 2,
+      migrate: (saved, version) => (version < 2 ? calmEffects(saved) : saved) as SettingsState,
     }
   )
 )
+
+/**
+ * Version 2 (docs/design/visual-refresh.md): the moving sky, snow and cursor
+ * sparkles became opt-in. A learner who still had the old defaults gets the
+ * calm page; one who changed a setting keeps their choice.
+ */
+export function calmEffects(saved: unknown): unknown {
+  if (!saved || typeof saved !== 'object') return saved
+  const s = { ...(saved as Record<string, unknown>) }
+  if (s.skyEffects === undefined || s.skyEffects === 'auto') s.skyEffects = 'off'
+  if (s.snow === undefined || s.snow === true) s.snow = false
+  if (s.cursorTrail === undefined || s.cursorTrail === true) s.cursorTrail = false
+  return s
+}
 
 function clamp(n: number, lo: number, hi: number): number {
   if (Number.isNaN(n)) return lo

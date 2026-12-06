@@ -426,7 +426,7 @@ function Player({
             {word.exampleRead && (
               <p className="text-sm text-slate-600 dark:text-slate-300">{word.exampleRead}</p>
             )}
-            <p className="text-sm text-slate-500">{word.exampleVi}</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">{word.exampleVi}</p>
           </div>
         )}
       </div>

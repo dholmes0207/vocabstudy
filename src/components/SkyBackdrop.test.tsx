@@ -1,6 +1,6 @@
 /** @vitest-environment jsdom */
 import { act, cleanup, render } from '@testing-library/react'
-import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import '@testing-library/jest-dom/vitest'
 import SkyBackdrop from './SkyBackdrop'
 import { useSettings } from '@/store/settingsStore'
@@ -15,11 +15,13 @@ beforeAll(() => {
     null) as typeof HTMLCanvasElement.prototype.getContext
 })
 
-afterEach(() => {
-  cleanup()
+// Every effect on (it is opt-in since docs/design/visual-refresh.md); each test
+// switches off what it checks.
+beforeEach(() => {
   useSettings.setState({ skyEffects: 'auto', snow: true, cursorTrail: true })
   useUi.setState({ immersiveCount: 0 })
 })
+afterEach(cleanup)
 
 describe('SkyBackdrop', () => {
   it('is hidden from screen readers and draws behind and above the page', () => {
@@ -30,10 +32,11 @@ describe('SkyBackdrop', () => {
     expect(container.querySelector('.sky-fx')).toHaveAttribute('aria-hidden', 'true')
   })
 
-  it('"off" keeps only the still gradient — no canvas, no animation loop', () => {
+  it('"off" keeps only a plain page — no glow, no canvas, no animation loop', () => {
     useSettings.setState({ skyEffects: 'off' })
     const { container } = render(<SkyBackdrop />)
-    expect(container.querySelector('.sky')).toBeInTheDocument()
+    expect(container.querySelector('.sky')).toHaveClass('sky--plain')
+    expect(container.querySelector('.sky-glow')).toBeNull()
     expect(container.querySelector('canvas')).toBeNull()
   })
 

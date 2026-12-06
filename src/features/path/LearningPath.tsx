@@ -149,7 +149,7 @@ function PathView({ code, levels }: { code: string; levels: PathLevel[] }) {
                   {step.step.icon}
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-xs font-semibold uppercase text-slate-500">
+                  <span className="block text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
                     {t('Làm tiếp', 'Continue')}
                   </span>
                   <span className="block truncate font-bold">{t(...step.step.title)}</span>
@@ -272,7 +272,7 @@ function LevelRow({
           current ? 'ring-amber-300 dark:ring-amber-400' : 'ring-white dark:ring-slate-900'
         } ${unlocked ? `bg-gradient-to-br ${level.tone}` : 'bg-slate-200 grayscale dark:bg-slate-700'}`}
       >
-        {unlocked ? level.icon : <Lock className="h-6 w-6 text-slate-500" />}
+        {unlocked ? level.icon : <Lock className="h-6 w-6 text-slate-500 dark:text-slate-400" />}
         {complete && (
           <span className="absolute -bottom-1 -right-1 grid h-6 w-6 place-items-center rounded-full bg-emerald-500 text-white ring-2 ring-white dark:ring-slate-900">
             <Check className="h-4 w-4" />

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -18,12 +18,16 @@
   }
 
   body {
-    @apply bg-slate-50 text-slate-800 antialiased;
+    @apply bg-paper text-slate-800 antialiased;
     /* Android Chrome paints a blue box over anything tapped; our buttons have
        their own pressed states. */
     -webkit-tap-highlight-color: transparent;
     @apply dark:bg-slate-950 dark:text-slate-200;
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* Page titles read like the heading of a notebook page (docs/design/visual-refresh.md). */
+  h1 {
+    @apply font-display;
   }
 
   /* Consistent, visible keyboard focus */
@@ -33,11 +37,10 @@
 }
 
 @layer components {
-  /* Frosted-glass cards: the sky glows softly through, the text stays crisp.
-     Devices that proved too slow for the sky get solid cards (see below). */
+  /* A sheet of paper on the page: solid, a fine edge, no glass or glow. */
   .card {
-    @apply rounded-2xl border border-white/70 bg-white/85 shadow-sm shadow-slate-900/5 backdrop-blur-md;
-    @apply dark:border-white/10 dark:bg-slate-900/75 dark:shadow-black/20;
+    @apply rounded-2xl border border-stone-200 bg-white shadow-sm shadow-stone-900/[0.03];
+    @apply dark:border-white/10 dark:bg-slate-900 dark:shadow-none;
   }
 
   .btn {
@@ -123,6 +126,14 @@
     radial-gradient(70% 50% at 82% -6%, rgb(55 48 163 / 0.45), transparent 70%),
     radial-gradient(60% 40% at 8% 106%, rgb(30 64 175 / 0.3), transparent 70%),
     linear-gradient(180deg, #020617 0%, #081130 42%, #0d1739 76%, #0f172a 100%);
+}
+/* Sky switched off (the default since docs/design/visual-refresh.md): plain
+   paper, or plain night in dark mode. */
+.sky.sky--plain {
+  background: #fcfaf6;
+}
+:root.dark .sky.sky--plain {
+  background: #0b1120;
 }
 /* A device that could not keep up with the sky (skyRenderer sets the flag)
    also drops the frosted-glass blur, a common source of scroll jank on
@@ -266,26 +277,13 @@
   }
 }
 
-/* Headline text washed with a slowly moving aurora gradient. */
+/* Page titles in ink (docs/design/visual-refresh.md). The class name stays so
+   the 50 headings that use it change in one place; the moving gradient is gone. */
 .text-aurora {
-  background-image: linear-gradient(90deg, #1b5ef5, #7c3aed, #db2777, #1b5ef5);
-  background-size: 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: aurora-text 9s ease-in-out infinite;
+  color: #16191f;
 }
 :root.dark .text-aurora {
-  background-image: linear-gradient(90deg, #93c5fd, #c4b5fd, #f9a8d4, #5eead4, #93c5fd);
-}
-@keyframes aurora-text {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
+  color: #f8fafc;
 }
 
 /* A hand that waves once when the greeting appears. */

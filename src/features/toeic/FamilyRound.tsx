@@ -154,7 +154,7 @@ export default function FamilyRound({
                     {order.done && (
                       <button
                         type="button"
-                        className="ml-auto rounded-lg p-1 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                        className="ml-auto rounded-lg p-1 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
                         onClick={() => say(s.en)}
                         aria-label={t(`Nghe "${s.en}"`, `Hear "${s.en}"`)}
                       >
