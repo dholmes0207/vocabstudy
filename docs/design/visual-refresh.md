@@ -32,9 +32,24 @@ sổ, bút mực, bút dạ quang, con dấu đỏ.
 Không sao chép giao diện của app khác (Duolingo dùng xanh lá tươi, font Feather/DIN Rounded, nút
 nổi khối): VocaStudy giữ hướng sổ tay, màu thẫm, tiêu đề có chân.
 
-## Các bước (mỗi bước một PR, đủ bộ kiểm, quét truy cập e2e cả sáng lẫn tối)
+## Đã làm (07/12)
 
-1. **Nền tảng**: font, thang màu, nền giấy, thẻ đặc, `.text-aurora` thành chữ mực, hiệu ứng trang
-   trí mặc định tắt. Đổi ở token nên phủ cả app mà ít sửa code.
-2. **Tiêu đề và biểu tượng**: bỏ emoji cuối tiêu đề trang, ô biểu tượng gradient thành màu phẳng.
-3. **Soát từng màn**: trang chủ, thẻ học, câu hỏi, trang giới thiệu; chỉnh chỗ còn lệch tông.
+| Bước | PR   | Nội dung                                                                                                      |
+| ---- | ---- | ------------------------------------------------------------------------------------------------------------- |
+| 1    | #303 | Font, thang màu xanh ngọc, nền giấy `#fcfaf6`, thẻ đặc, tiêu đề chữ mực, hiệu ứng trang trí mặc định tắt      |
+| 2    | #304 | Bỏ emoji ở 29 tiêu đề trang; ô biểu tượng Luyện tập, thẻ "Thử gì mới", thẻ Lộ trình màu phẳng                 |
+| 3a   | #305 | Logo, favicon, icon PWA, ảnh xem trước khi chia sẻ link (`scripts/make_brand_assets.mjs`), `theme-color`      |
+| 3b   | #306 | Trang giới thiệu và trang Giới thiệu dự án: bỏ gradient chàm, tím, hồng                                       |
+| 3c   | #307 | Lộ trình, bài kiểm tra cấp, thanh tiến độ, ô biểu tượng còn lại; bỏ vệt sáng ở nút và viền cầu vồng           |
+| —    | #308 | Quét tương phản 52 màn × 2 ngôn ngữ × sáng/tối, sửa 90 chỗ; e2e quét thêm `/patterns`, `/speaking`, `/browse` |
+
+Không còn `bg-gradient-to-*` trang trí trong `src/**/*.tsx`. Màu tím, chàm, hồng chỉ còn ở chỗ màu là
+mã phân loại: nhãn từ loại (`PosBadge`) và khối vai trò câu (`lib/patterns.ts`).
+
+Còn để chủ dự án quyết:
+
+- Tiêu đề trang (`h1`) dùng Lora. Lora không có chữ Hán, Hangul: trình duyệt dùng font có chân của hệ
+  thống cho phần đó (kiểu Song trên máy có sẵn), còn chữ thường dùng font không chân. Nếu muốn tiêu đề
+  tiếng Trung không chân cho đồng bộ, thêm một font CJK không chân vào trước `serif` trong `display`.
+- Bầu trời sao ("Bầu trời của bạn") vẫn bật được trong Cài đặt; người dùng cũ đã tự chọn "Full" giữ
+  nguyên.
