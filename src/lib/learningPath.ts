@@ -59,8 +59,6 @@ export interface PathLevel {
   /** What the level gives the learner, in a line. */
   tagline: Pair
   cefr: string
-  /** Tailwind gradient of the level's medal and map node. */
-  tone: string
   steps: PathStep[]
   /** Shown but not finished yet: its practice is still being written. */
   soon?: boolean
@@ -141,7 +139,6 @@ export const EN_PATH: PathLevel[] = [
       'The first words, "to be" and the present simple: enough to introduce yourself.',
     ],
     cefr: 'A1',
-    tone: 'from-emerald-400 to-teal-500',
     steps: [
       words(0, 150, 'en1-words'),
       grammar(
@@ -169,7 +166,6 @@ export const EN_PATH: PathLevel[] = [
       'Say what you usually do, are doing, did and will do; ask and answer.',
     ],
     cefr: 'A1–A2',
-    tone: 'from-sky-400 to-blue-500',
     steps: [
       words(150, 500, 'en2-words'),
       grammar(
@@ -215,7 +211,6 @@ export const EN_PATH: PathLevel[] = [
       'Longer sentences: comparisons, prepositions, modals; and say them out loud.',
     ],
     cefr: 'A2',
-    tone: 'from-violet-400 to-purple-500',
     steps: [
       words(500, 1000, 'en3-words'),
       grammar(
@@ -299,7 +294,6 @@ export const EN_PATH: PathLevel[] = [
       'Understand real-speed English and speak with more confidence: ready for the listening paper.',
     ],
     cefr: 'A2–B1',
-    tone: 'from-amber-400 to-orange-500',
     steps: [
       words(1000, 1600, 'en4-words'),
       grammar(
@@ -400,7 +394,6 @@ export const EN_PATH: PathLevel[] = [
       'Workplace words and all seven parts of Listening & Reading, finished with a mini test.',
     ],
     cefr: 'B1',
-    tone: 'from-indigo-500 to-sky-600',
     testWords: TOEIC_WORDS,
     steps: [
       {
@@ -489,7 +482,6 @@ export const EN_PATH: PathLevel[] = [
       'Academic words and all four IELTS skills: form completion, True/False/Not Given, the three speaking parts, Task 2.',
     ],
     cefr: 'B1–B2',
-    tone: 'from-rose-500 to-fuchsia-600',
     steps: [
       words(1600, 2500, 'en6-words'),
       grammar(
@@ -629,7 +621,6 @@ export const ZH_PATH: PathLevel[] = [
       'Hear the four tones, read pinyin, the first words and sentences: 是, 不, 吗, 很.',
     ],
     cefr: 'HSK 1',
-    tone: 'from-red-400 to-amber-500',
     testWords: HSK1,
     steps: [
       sessions(
@@ -671,7 +662,6 @@ export const ZH_PATH: PathLevel[] = [
       'The 150 words and sentence patterns of HSK 1, numbers and measure words: ready for HSK 1.',
     ],
     cefr: 'HSK 1',
-    tone: 'from-rose-500 to-red-600',
     testWords: HSK1,
     steps: [
       hskWords('zh2-words', HSK1, 140, ['Trọn bộ từ HSK 1', 'The whole HSK 1 list']),
@@ -743,7 +733,6 @@ export const ZH_PATH: PathLevel[] = [
       'Another 150 words, comparisons with 比, experience with 过, longer stories and the radicals.',
     ],
     cefr: 'HSK 2',
-    tone: 'from-amber-400 to-orange-600',
     testWords: HSK2,
     steps: [
       hskWords('zh3-words', HSK2, 130, ['Từ vựng HSK 2', 'HSK 2 words']),
@@ -845,7 +834,6 @@ export const ZH_PATH: PathLevel[] = [
       '把 and 被, result and direction complements, dictation, B1 stories and the HSK 3 test with writing.',
     ],
     cefr: 'HSK 3',
-    tone: 'from-fuchsia-500 to-purple-700',
     testWords: HSK3,
     steps: [
       hskWords('zh4-words', HSK3, 270, ['Từ vựng HSK 3', 'HSK 3 words']),
@@ -982,7 +970,6 @@ export const KO_PATH: PathLevel[] = [
       'Read Hangul, greet people and introduce yourself with 이에요/예요.',
     ],
     cefr: 'TOPIK I · 1',
-    tone: 'from-sky-400 to-indigo-500',
     steps: [
       sessions(
         'ko1-hangul',
@@ -1022,7 +1009,6 @@ export const KO_PATH: PathLevel[] = [
       'Shopping, times, where you do what; counting things and numbers by ear, as in TOPIK.',
     ],
     cefr: 'TOPIK I · 1',
-    tone: 'from-emerald-400 to-teal-500',
     steps: [
       words(60, 150, 'ko2-words'),
       grammar(
@@ -1075,7 +1061,6 @@ export const KO_PATH: PathLevel[] = [
       'Say what you did, want to do and will do: the core grammar of TOPIK I level 2.',
     ],
     cefr: 'TOPIK I · 2',
-    tone: 'from-amber-400 to-orange-600',
     steps: [
       words(150, 253, 'ko3-words'),
       grammar(

@@ -30,7 +30,7 @@ export default function GoalNudge() {
 
   if (g.reached && gift) {
     return (
-      <div className="mt-4 flex items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-amber-50 to-pink-50 px-4 py-3 dark:from-amber-950/40 dark:to-pink-950/30">
+      <div className="mt-4 flex items-center justify-center gap-3 rounded-xl bg-amber-50 px-4 py-3 dark:bg-amber-950/40">
         <span className="pop-in text-4xl" aria-hidden="true">
           {gift.emoji}
         </span>

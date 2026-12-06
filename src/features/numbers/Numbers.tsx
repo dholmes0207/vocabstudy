@@ -208,7 +208,7 @@ function Round({
         <button
           type="button"
           onClick={() => say(q.item.han)}
-          className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-violet-600 text-white shadow-lg transition hover:scale-105 active:scale-95"
+          className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-brand-600 text-white shadow-lg transition hover:scale-105 active:scale-95"
           aria-label={t('Nghe lại', 'Play again')}
         >
           <Volume2 className="h-9 w-9" />

@@ -47,27 +47,7 @@
     @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
   }
   .btn-primary {
-    @apply btn relative overflow-hidden bg-brand-600 text-white shadow-sm hover:bg-brand-700;
-  }
-  /* A streak of light sweeps across the main button on hover. */
-  .btn-primary::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(
-      105deg,
-      transparent 35%,
-      rgb(255 255 255 / 0.32) 50%,
-      transparent 65%
-    );
-    transform: translateX(-120%);
-  }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .btn-primary:hover::after {
-      transform: translateX(120%);
-      transition: transform 0.75s ease;
-    }
+    @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700;
   }
   .btn-secondary {
     @apply btn bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700;
@@ -86,8 +66,8 @@
      reach — the bottom nav is hidden in sessions (see useImmersive). On large
      screens it is an ordinary block. */
   .session-actions {
-    @apply sticky bottom-0 z-10 -mx-3 mt-5 bg-gradient-to-t from-slate-50 from-60% to-transparent px-3 pt-5;
-    @apply dark:from-slate-950;
+    @apply sticky bottom-0 z-10 -mx-3 mt-5 bg-gradient-to-t from-paper from-60% to-transparent px-3 pt-5;
+    @apply dark:from-[#0b1120];
     padding-bottom: calc(env(safe-area-inset-bottom) + 0.75rem);
   }
   /* Same bar inside a white card. */
@@ -437,43 +417,10 @@
 }
 
 /* A rainbow ring slowly circling a card (session complete). */
-@property --ring-angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
 .glow-ring {
-  position: relative;
-  isolation: isolate;
-  box-shadow: 0 0 48px -12px rgb(99 102 241 / 0.45);
-}
-.glow-ring::before {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  z-index: -1;
-  padding: 2px;
-  border-radius: inherit;
-  background: conic-gradient(
-    from var(--ring-angle),
-    #337dff,
-    #a855f7,
-    #ec4899,
-    #f59e0b,
-    #22c55e,
-    #337dff
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: ring-spin 5s linear infinite;
-}
-@keyframes ring-spin {
-  to {
-    --ring-angle: 360deg;
-  }
+  /* A finished session's card: a quiet jade edge (docs/design/visual-refresh.md)
+     instead of the spinning rainbow it used to have. */
+  box-shadow: 0 0 0 2px #72c4aa;
 }
 
 /* The reward emoji bounces in. */
@@ -495,7 +442,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .glow-ring::before,
   .pop-in {
     animation: none;
   }

@@ -211,7 +211,7 @@ export default function Learn() {
       {saved.length > 0 && (
         <section className="card p-6" aria-labelledby="saved-words-title">
           <div className="flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-violet-600 text-white shadow">
+            <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-700 text-white">
               <BookmarkCheck className="h-6 w-6" aria-hidden="true" />
             </span>
             <div>
@@ -258,7 +258,7 @@ export default function Learn() {
 
       {offerPlacement && (
         <section className="card flex flex-wrap items-center gap-4 p-5">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-700 text-white">
             <Gauge className="h-6 w-6" aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">
@@ -280,9 +280,8 @@ export default function Learn() {
 
       {/* Today's lesson */}
       <section className="card relative overflow-hidden p-6">
-        <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 opacity-10" />
         <div className="flex items-center gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white shadow">
+          <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-700 text-white">
             <Sparkles className="h-6 w-6" />
           </span>
           <div>
@@ -353,7 +352,7 @@ export default function Learn() {
 
       {offerTestOut && nextDeck && (
         <section className="card flex flex-wrap items-center gap-4 p-5">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-sky-400 to-indigo-500 text-white shadow">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-700 text-white">
             <FastForward className="h-6 w-6" aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">
@@ -424,7 +423,7 @@ export default function Learn() {
                   <span className="text-sm font-semibold">
                     {t(deck.title, deck.title.replace('Bộ', 'Set'))}
                     {deck.stage > 1 && (
-                      <span className="chip ml-1.5 bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300">
+                      <span className="chip ml-1.5 bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">
                         B1
                       </span>
                     )}

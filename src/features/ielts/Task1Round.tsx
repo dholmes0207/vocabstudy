@@ -127,7 +127,7 @@ export default function Task1Round({
       </section>
 
       {step === 2 && (
-        <section className="card space-y-4 border-2 border-violet-200 p-5 dark:border-violet-500/40">
+        <section className="card space-y-4 border-2 border-brand-200 p-5 dark:border-brand-500/40">
           <h2 className="font-bold">
             {t('Bước 2: hoàn thành đoạn tả chi tiết', 'Step 2: complete the details paragraph')}
           </h2>
