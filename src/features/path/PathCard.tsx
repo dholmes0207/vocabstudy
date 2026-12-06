@@ -24,7 +24,7 @@ function Card({ code, levels }: { code: string; levels: PathLevel[] }) {
   return (
     <Link
       to="/path"
-      className={`flex items-center gap-4 rounded-3xl bg-gradient-to-br ${current.level.tone} p-4 text-white shadow-md transition hover:shadow-lg`}
+      className="flex items-center gap-4 rounded-2xl bg-brand-700 p-4 text-white transition hover:bg-brand-800 dark:bg-brand-900 dark:hover:bg-brand-800"
     >
       <span
         className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-white/20 text-3xl"
@@ -48,7 +48,7 @@ function Card({ code, levels }: { code: string; levels: PathLevel[] }) {
           {pct}%{step && ` · ${t('Tiếp theo', 'Next')}: ${t(...step.step.title)}`}
         </span>
         {daily && !daily.quest.claimed && (
-          <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-white/25 px-2 py-0.5 text-xs font-bold">
+          <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-brand-900 px-2 py-0.5 text-xs font-bold">
             {daily.done
               ? t('🎁 Nhiệm vụ xong, vào nhận quà', '🎁 Quest done, claim it')
               : t('🎯 Có nhiệm vụ hôm nay', '🎯 Today’s quest is waiting')}

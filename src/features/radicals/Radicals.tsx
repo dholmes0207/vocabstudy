@@ -42,8 +42,7 @@ export default function Radicals() {
     <div className="mx-auto max-w-3xl space-y-5 animate-fade-in">
       <header>
         <h1 className="text-2xl font-extrabold tracking-tight">
-          <span className="text-aurora">{t('Bộ thủ', 'Radicals')}</span>{' '}
-          <span aria-hidden="true">🧩</span>
+          <span className="text-aurora">{t('Bộ thủ', 'Radicals')}</span>
         </h1>
         <p className="mt-1 text-slate-500 dark:text-slate-400">
           {t(

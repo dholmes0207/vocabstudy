@@ -39,8 +39,7 @@ function RoleplayView({ code }: { code: RoleplayPack }) {
     <div className="mx-auto max-w-2xl space-y-5 animate-fade-in">
       <header>
         <h1 className="text-2xl font-extrabold tracking-tight">
-          <span className="text-aurora">{t('Nhập vai hội thoại', 'Role-play')}</span>{' '}
-          <span aria-hidden="true">🎭</span>
+          <span className="text-aurora">{t('Nhập vai hội thoại', 'Role-play')}</span>
         </h1>
         <p className="mt-1 text-slate-500 dark:text-slate-400">
           {t(

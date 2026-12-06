@@ -125,8 +125,7 @@ export default function SettingsPage() {
     <div className="mx-auto max-w-2xl space-y-6 animate-fade-in">
       <header>
         <h1 className="text-2xl font-extrabold tracking-tight">
-          <span className="text-aurora">{t('Cài đặt', 'Settings')}</span>{' '}
-          <span aria-hidden="true">⚙️</span>
+          <span className="text-aurora">{t('Cài đặt', 'Settings')}</span>
         </h1>
         <p className="mt-1 text-slate-500 dark:text-slate-400">
           {t('Điều chỉnh trải nghiệm học của bạn.', 'Tune how you learn.')}{' '}

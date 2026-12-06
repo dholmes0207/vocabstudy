@@ -53,8 +53,7 @@ function PatternsView({ code }: { code: PatternPack }) {
     <div className="space-y-6 animate-fade-in">
       <header>
         <h1 className="text-2xl font-extrabold tracking-tight">
-          <span className="text-aurora">{t('Cấu trúc câu', 'Sentence patterns')}</span>{' '}
-          <span aria-hidden="true">🧱</span>
+          <span className="text-aurora">{t('Cấu trúc câu', 'Sentence patterns')}</span>
         </h1>
         <p className="mt-1 text-slate-500 dark:text-slate-400">
           {code === 'zh'

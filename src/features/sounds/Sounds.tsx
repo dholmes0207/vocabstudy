@@ -79,8 +79,7 @@ export default function Sounds() {
         <h1 className="text-2xl font-extrabold tracking-tight">
           <span className="text-aurora">
             {t('Âm khó cho người Việt', 'Tricky sounds for Vietnamese speakers')}
-          </span>{' '}
-          <span aria-hidden="true">👄</span>
+          </span>
         </h1>
         <p className="mt-1 text-slate-500 dark:text-slate-400">
           {t(

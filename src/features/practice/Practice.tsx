@@ -54,8 +54,7 @@ export default function Practice() {
     <div className="space-y-6 animate-fade-in">
       <header>
         <h1 className="text-2xl font-extrabold tracking-tight">
-          <span className="text-aurora">{t('Luyện tập', 'Practice')}</span>{' '}
-          <span aria-hidden="true">💪</span>
+          <span className="text-aurora">{t('Luyện tập', 'Practice')}</span>
         </h1>
         <p className="mt-1 text-slate-500 dark:text-slate-400">
           {t(
@@ -116,9 +115,7 @@ function EntryCard({
   const desc = entryDesc(e, code)
   return (
     <Link to={e.to} className="card tilt flex items-center gap-4 p-4 active:scale-[0.99]" {...tilt}>
-      <span
-        className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br text-2xl text-white shadow ${e.tone}`}
-      >
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-50 text-2xl text-brand-700 dark:bg-brand-950/60 dark:text-brand-200">
         {typeof e.icon === 'string' ? e.icon : <e.icon className="h-6 w-6" />}
       </span>
       <span className="min-w-0 flex-1">

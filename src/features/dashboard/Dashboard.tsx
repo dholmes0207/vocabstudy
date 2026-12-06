@@ -96,7 +96,7 @@ export default function Dashboard() {
             ⭐ <b className="text-lg">{stats?.xp ?? 0}</b>
           </span>
           <span
-            className="text-sm font-semibold text-violet-600 dark:text-violet-300"
+            className="text-sm font-semibold text-brand-700 dark:text-brand-300"
             title={t('Cấp độ', 'Level')}
           >
             {t('Cấp', 'Level')} {levelForXp(stats?.xp ?? 0).level}
