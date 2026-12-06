@@ -82,8 +82,7 @@ export default function Speaking() {
     <div className="mx-auto max-w-xl space-y-6 animate-fade-in">
       <header>
         <h1 className="text-2xl font-extrabold tracking-tight">
-          <span className="text-aurora">{t('Luyện nói', 'Speaking')}</span>{' '}
-          <span aria-hidden="true">🎙️</span>
+          <span className="text-aurora">{t('Luyện nói', 'Speaking')}</span>
         </h1>
         <p className="mt-1 text-slate-500 dark:text-slate-400">
           {t(

@@ -329,7 +329,7 @@ function StreakPill({ streak, xp }: { streak: number; xp: number }) {
         </div>
         <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-brand-500 to-violet-500"
+            className="h-full rounded-full bg-brand-500"
             style={{ width: `${Math.round(lv.ratio * 100)}%` }}
           />
         </div>

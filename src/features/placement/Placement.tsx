@@ -50,8 +50,7 @@ export default function Placement() {
     <div className="mx-auto max-w-xl space-y-5 animate-fade-in">
       <header>
         <h1 className="text-2xl font-extrabold tracking-tight">
-          <span className="text-aurora">{t('Kiểm tra trình độ', 'Placement check')}</span>{' '}
-          <span aria-hidden="true">🧭</span>
+          <span className="text-aurora">{t('Kiểm tra trình độ', 'Placement check')}</span>
         </h1>
         <p className="mt-1 text-slate-500">
           {t(

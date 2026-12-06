@@ -47,8 +47,7 @@ export default function HanVietTable() {
             {zh
               ? t('Chữ Hán qua âm Hán Việt', 'Characters by Sino-Vietnamese reading')
               : t('Gốc Hán qua âm Hán Việt', 'Sino-Korean by Sino-Vietnamese reading')}
-          </span>{' '}
-          <span aria-hidden="true">🀄</span>
+          </span>
         </h1>
         <p className="mt-1 text-slate-500 dark:text-slate-400">
           {zh

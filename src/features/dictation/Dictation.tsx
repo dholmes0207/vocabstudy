@@ -86,8 +86,7 @@ export default function Dictation() {
     <div className="mx-auto max-w-xl space-y-5 animate-fade-in">
       <header>
         <h1 className="text-2xl font-extrabold tracking-tight">
-          <span className="text-aurora">{t('Nghe – chép', 'Dictation')}</span>{' '}
-          <span aria-hidden="true">✍️</span>
+          <span className="text-aurora">{t('Nghe – chép', 'Dictation')}</span>
         </h1>
         <p className="mt-1 text-slate-500 dark:text-slate-400">
           {t(

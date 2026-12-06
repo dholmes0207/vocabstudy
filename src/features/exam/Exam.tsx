@@ -155,8 +155,7 @@ function Roadmap({ exam, levels }: { exam: ExamInfo; levels?: React.ReactNode })
         <h1 className="text-2xl font-extrabold tracking-tight">
           <span className="text-aurora">
             {t(`Lộ trình luyện thi ${exam.name}`, `${exam.name} roadmap`)}
-          </span>{' '}
-          <span aria-hidden="true">🎯</span>
+          </span>
         </h1>
         <p className="mt-1 text-slate-500 dark:text-slate-400">
           {t(

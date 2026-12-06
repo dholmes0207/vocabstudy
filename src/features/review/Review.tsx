@@ -159,8 +159,7 @@ function ReviewRun({ style, onStyle }: { style: ReviewStyle; onStyle: (s: Review
     <div className="animate-fade-in">
       <header className="mx-auto mb-4 max-w-xl">
         <h1 className="text-2xl font-extrabold tracking-tight">
-          <span className="text-aurora">{t('Ôn tập', 'Review')}</span>{' '}
-          <span aria-hidden="true">🔁</span>
+          <span className="text-aurora">{t('Ôn tập', 'Review')}</span>
         </h1>
         <p className="mt-1 text-slate-500 dark:text-slate-400">
           {waiting > 0

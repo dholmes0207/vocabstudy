@@ -33,17 +33,17 @@ export default function DiscoverCard() {
   return (
     <Link
       to={entry.to}
-      className="card flex items-center gap-4 border-2 border-dashed border-fuchsia-300 p-4 transition hover:shadow-lg dark:border-fuchsia-500/40"
+      className="card flex items-center gap-4 p-4 transition hover:border-brand-300 dark:hover:border-brand-700"
     >
       <span
-        className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br text-2xl text-white shadow ${entry.tone}`}
+        className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-50 text-2xl text-brand-700 dark:bg-brand-950/60 dark:text-brand-200"
         aria-hidden="true"
       >
         {typeof entry.icon === 'string' ? entry.icon : <entry.icon className="h-6 w-6" />}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-xs font-semibold uppercase tracking-wide text-fuchsia-700 dark:text-fuchsia-300">
-          ✨ {t('Hôm nay thử gì mới?', 'Try something new today')}
+        <span className="block text-xs font-semibold uppercase tracking-wide text-brand-700 dark:text-brand-300">
+          {t('Hôm nay thử gì mới?', 'Try something new today')}
         </span>
         <span className="block font-bold">{t(entry.title, entry.titleEn)}</span>
         <span className="block truncate text-sm text-slate-500 dark:text-slate-400">
