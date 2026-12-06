@@ -52,8 +52,11 @@ export default function SkyBackdrop() {
 
   return (
     <>
-      <div aria-hidden="true" className={`sky ${calm ? 'sky--calm' : ''}`}>
-        <div className="sky-glow" />
+      <div
+        aria-hidden="true"
+        className={`sky ${calm ? 'sky--calm' : ''} ${effects === 'off' ? 'sky--plain' : ''}`}
+      >
+        {effects !== 'off' && <div className="sky-glow" />}
         {effects !== 'off' && <canvas ref={canvasRef} className="sky-canvas" />}
       </div>
       {effects !== 'off' && trail && <canvas ref={fxRef} aria-hidden="true" className="sky-fx" />}

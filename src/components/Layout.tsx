@@ -289,7 +289,7 @@ function BottomLink({ item, badge, active }: { item: NavItem; badge: number; act
       to={item.to}
       aria-current={active ? 'page' : undefined}
       className={`relative flex min-h-[3.5rem] flex-1 flex-col items-center justify-center gap-1 text-[11px] font-semibold transition active:bg-slate-100 dark:active:bg-slate-800 ${
-        active ? 'text-brand-600 dark:text-brand-300' : 'text-slate-500 dark:text-slate-400'
+        active ? 'text-brand-600 dark:text-brand-300' : 'text-slate-600 dark:text-slate-400'
       }`}
     >
       <span

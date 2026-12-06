@@ -89,7 +89,7 @@ export default function Dictation() {
           <span className="text-aurora">{t('Nghe – chép', 'Dictation')}</span>{' '}
           <span aria-hidden="true">✍️</span>
         </h1>
-        <p className="mt-1 text-slate-500">
+        <p className="mt-1 text-slate-500 dark:text-slate-400">
           {t(
             `Nghe một câu ${L.vi} rồi gõ lại đúng những gì bạn nghe. Luyện tai và chính tả cùng lúc — câu lấy từ những từ bạn đã học.`,
             `Hear ${aOrAn(L.en)} sentence, then type exactly what you heard. Ear and spelling together — sentences come from words you have learned.`
