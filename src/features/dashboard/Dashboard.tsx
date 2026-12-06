@@ -352,8 +352,7 @@ function PhrasesCard({ code }: { code: string }) {
       to="/phrases"
       className="card group relative flex items-center gap-4 overflow-hidden p-5 transition hover:-translate-y-0.5 hover:shadow-md"
     >
-      <div className="absolute -right-8 -top-10 h-28 w-28 rounded-full bg-gradient-to-br from-sky-400 to-violet-500 opacity-10" />
-      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-sky-500 to-violet-600 text-2xl text-white shadow-md">
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-700 text-2xl text-white">
         💬
       </span>
       <span className="min-w-0 flex-1">
@@ -387,8 +386,7 @@ function HangulCard() {
       to="/hangul"
       className="card group relative flex items-center gap-4 overflow-hidden p-5 transition hover:-translate-y-0.5 hover:shadow-md"
     >
-      <div className="absolute -right-8 -top-10 h-28 w-28 rounded-full bg-gradient-to-br from-rose-400 to-fuchsia-500 opacity-10" />
-      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-rose-500 to-fuchsia-600 text-2xl font-bold text-white shadow-md">
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-700 text-2xl font-bold text-white">
         한
       </span>
       <span className="min-w-0 flex-1">
@@ -412,8 +410,7 @@ function PinyinCard() {
       to="/pinyin"
       className="card group relative flex items-center gap-4 overflow-hidden p-5 transition hover:-translate-y-0.5 hover:shadow-md"
     >
-      <div className="absolute -right-8 -top-10 h-28 w-28 rounded-full bg-gradient-to-br from-red-400 to-amber-500 opacity-10" />
-      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-red-500 to-amber-500 text-xl font-bold text-white shadow-md">
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-700 text-xl font-bold text-white">
         mā
       </span>
       <span className="min-w-0 flex-1">

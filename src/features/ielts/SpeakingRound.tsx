@@ -122,7 +122,7 @@ export default function SpeakingRound({
       <div className="mx-auto max-w-lg space-y-4 animate-fade-in">
         {top}
         <section
-          className="card space-y-3 border-2 border-fuchsia-200 p-5 dark:border-fuchsia-500/40"
+          className="card space-y-3 border-2 border-brand-200 p-5 dark:border-brand-500/40"
           lang="en"
         >
           <p className="text-3xl" aria-hidden="true">
@@ -187,7 +187,7 @@ export default function SpeakingRound({
               </ol>
               <ul className="mt-2 space-y-1" lang="en">
                 {card.phrases.map((p) => (
-                  <li key={p} className="rounded-lg bg-fuchsia-50 px-2 py-1 dark:bg-fuchsia-950/40">
+                  <li key={p} className="rounded-lg bg-brand-50 px-2 py-1 dark:bg-brand-950/40">
                     {p}
                   </li>
                 ))}
@@ -239,7 +239,7 @@ export default function SpeakingRound({
       {top}
       <div className="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-rose-500 to-fuchsia-600 transition-all"
+          className="h-full rounded-full bg-brand-500 transition-all"
           style={{ width: `${(idx / questions.length) * 100}%` }}
         />
       </div>

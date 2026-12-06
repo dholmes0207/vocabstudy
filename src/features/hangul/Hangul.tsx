@@ -281,7 +281,7 @@ function Builder() {
         <button
           type="button"
           onClick={() => say(syllable)}
-          className="flex items-center gap-3 rounded-2xl bg-gradient-to-br from-brand-500 to-violet-600 px-5 py-3 text-white shadow-lg transition hover:scale-[1.02] active:scale-95"
+          className="flex items-center gap-3 rounded-2xl bg-brand-600 px-5 py-3 text-white shadow-lg transition hover:scale-[1.02] active:scale-95"
           aria-label={t(`Nghe ${syllable}`, `Play ${syllable}`)}
         >
           <span className="text-5xl font-bold leading-none">{syllable}</span>

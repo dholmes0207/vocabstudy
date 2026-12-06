@@ -190,7 +190,7 @@ function BlitzRound({ onAgain }: { onAgain: () => void }) {
       <div className="mb-3 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
         <div
           className={`h-full rounded-full transition-all duration-100 ${
-            left <= 10 ? 'bg-rose-500' : 'bg-gradient-to-r from-amber-400 to-orange-500'
+            left <= 10 ? 'bg-rose-500' : 'bg-amber-500'
           }`}
           style={{ width: `${(left / BLITZ_SECONDS) * 100}%` }}
         />

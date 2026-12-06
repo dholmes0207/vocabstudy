@@ -103,9 +103,7 @@ export default function LevelTest({
     return (
       <div className="mx-auto max-w-lg space-y-5 animate-fade-in">
         {header}
-        <div
-          className={`rounded-3xl bg-gradient-to-br ${level.tone} p-6 text-center text-white shadow-lg`}
-        >
+        <div className="rounded-3xl bg-brand-800 p-6 text-center text-white">
           <p className="text-6xl" aria-hidden="true">
             {level.icon}
           </p>
@@ -229,7 +227,7 @@ export default function LevelTest({
       </div>
       <div className="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
         <div
-          className={`h-full rounded-full bg-gradient-to-r ${level.tone} transition-all`}
+          className="h-full rounded-full bg-brand-600 transition-all"
           style={{ width: `${((idx + (answered ? 1 : 0)) / questions.length) * 100}%` }}
         />
       </div>

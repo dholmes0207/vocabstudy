@@ -126,7 +126,7 @@ export default function PatternRound({
         </button>
         <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-sky-500 to-rose-500 transition-all"
+            className="h-full rounded-full bg-brand-500 transition-all"
             style={{ width: `${((idx + (order.done ? 1 : 0)) / items.length) * 100}%` }}
           />
         </div>

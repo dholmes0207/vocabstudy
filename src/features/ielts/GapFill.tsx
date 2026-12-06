@@ -37,10 +37,10 @@ export default function GapFill({
               ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40'
               : 'border-rose-500 bg-rose-50 dark:bg-rose-950/40'
             : part === open
-              ? 'border-violet-500 bg-violet-50 ring-2 ring-violet-200 dark:bg-violet-950/40 dark:ring-violet-500/30'
+              ? 'border-brand-500 bg-brand-50 ring-2 ring-brand-200 dark:bg-brand-950/40 dark:ring-brand-500/30'
               : f === null
                 ? 'border-dashed border-slate-300 dark:border-slate-600'
-                : 'border-violet-300 bg-violet-50 dark:border-violet-500/50 dark:bg-violet-950/40'
+                : 'border-brand-300 bg-brand-50 dark:border-brand-500/50 dark:bg-brand-950/40'
           return (
             <button
               key={i}
@@ -72,7 +72,7 @@ export default function GapFill({
                   className={`rounded-xl border-2 px-3 py-1.5 font-semibold transition active:scale-95 ${
                     used
                       ? 'border-slate-200 text-slate-400 line-through dark:border-slate-700'
-                      : 'border-slate-300 bg-white hover:border-violet-400 dark:border-slate-600 dark:bg-slate-900'
+                      : 'border-slate-300 bg-white hover:border-brand-400 dark:border-slate-600 dark:bg-slate-900'
                   }`}
                 >
                   {w}

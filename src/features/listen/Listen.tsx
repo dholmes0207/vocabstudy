@@ -395,7 +395,7 @@ function Player({
       </div>
       <div className="h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-sky-400 to-brand-500 transition-all duration-500"
+          className="h-full rounded-full bg-brand-500 transition-all duration-500"
           style={{ width: `${((index + 1) / words.length) * 100}%` }}
         />
       </div>
@@ -441,7 +441,7 @@ function Player({
         </button>
         <button
           onClick={() => setPlaying((p) => !p)}
-          className="grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-violet-600 text-white shadow-lg transition hover:scale-105"
+          className="grid h-16 w-16 place-items-center rounded-full bg-brand-600 text-white shadow-lg transition hover:scale-105"
           aria-label={playing ? t('Tạm dừng', 'Pause') : t('Nghe tiếp', 'Resume')}
         >
           {playing ? <Pause className="h-7 w-7" /> : <Play className="ml-1 h-7 w-7" />}

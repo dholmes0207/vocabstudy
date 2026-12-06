@@ -165,7 +165,7 @@ export default function EssayPractice({
       <div className="h-3 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
         <div
           className={`h-full rounded-full transition-all ${
-            ready ? 'bg-emerald-500' : 'bg-gradient-to-r from-amber-400 to-rose-500'
+            ready ? 'bg-emerald-500' : 'bg-amber-500'
           }`}
           style={{ width: `${Math.min(100, (words / TASK2_WORDS) * 100)}%` }}
         />

@@ -53,7 +53,6 @@ export function WelcomeBack({ stats, day, due }: { stats?: StudyStats; day: numb
       : ''
   return (
     <section className="card relative overflow-hidden border-amber-200/70 p-5 dark:border-amber-500/20">
-      <div className="absolute -left-8 -top-10 h-28 w-28 rounded-full bg-gradient-to-br from-amber-300 to-pink-400 opacity-20" />
       <p className="text-lg font-bold">{msg.title}</p>
       <p className="mt-1 text-slate-600 dark:text-slate-300">{msg.body}</p>
       {away >= LONG_BREAK && (gentle || shieldLine) && (
@@ -177,7 +176,7 @@ export function DailyGoal({
         </div>
       </div>
       {gift ? (
-        <div className="mt-3 flex items-center gap-3 rounded-xl bg-gradient-to-r from-amber-50 to-pink-50 px-3 py-2 dark:from-amber-950/40 dark:to-pink-950/30">
+        <div className="mt-3 flex items-center gap-3 rounded-xl bg-amber-50 px-3 py-2 dark:bg-amber-950/40">
           <span className="pop-in text-4xl" aria-hidden="true">
             {gift.emoji}
           </span>
@@ -230,7 +229,7 @@ export function DailyGoal({
                 to={o.to}
                 className={`flex flex-col items-center gap-0.5 rounded-xl px-2 py-2.5 text-center text-sm font-semibold transition hover:-translate-y-0.5 ${
                   i === 1
-                    ? 'bg-gradient-to-br from-brand-500 to-violet-600 text-white shadow-md'
+                    ? 'bg-brand-700 text-white'
                     : 'border border-slate-200 bg-white/60 hover:border-brand-300 dark:border-slate-700 dark:bg-slate-900/50'
                 }`}
               >
@@ -316,7 +315,7 @@ export function MySky({
 
   return (
     <section className="my-sky relative overflow-hidden rounded-2xl p-5 text-white shadow-lg">
-      <p className="text-sm font-semibold uppercase tracking-wide text-indigo-200">
+      <p className="text-sm font-semibold uppercase tracking-wide text-slate-300">
         🌌 {t('Bầu trời của bạn', 'Your sky')}
       </p>
       <svg viewBox="0 0 300 110" className="mt-2 w-full" aria-hidden="true">
@@ -331,7 +330,7 @@ export function MySky({
           />
         ))}
       </svg>
-      <p className="mt-2 text-sm text-indigo-100">
+      <p className="mt-2 text-sm text-slate-200">
         {learned === 0 ? (
           t(
             'Mỗi từ bạn học sẽ thắp sáng một ngôi sao. Bắt đầu với từ đầu tiên nhé!',
@@ -379,11 +378,11 @@ export function MySky({
       <div className="mt-3">
         <div className="h-2 overflow-hidden rounded-full bg-white/15">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-sky-300 via-indigo-300 to-amber-200"
+            className="h-full rounded-full bg-amber-200"
             style={{ width: `${Math.round(toNext * 100)}%` }}
           />
         </div>
-        <p className="mt-1.5 text-xs text-indigo-200">
+        <p className="mt-1.5 text-xs text-slate-300">
           {lang === 'en' ? (
             <>
               <b className="text-white">{m.left}</b> more words to reach {m.target} ⭐
@@ -448,7 +447,7 @@ export function FirstSteps() {
       <ol className="mt-3 space-y-3">
         {STEPS.map(([n, title, desc]) => (
           <li key={n} className="flex gap-3">
-            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-violet-600 text-sm font-bold text-white">
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-700 text-sm font-bold text-white">
               {n}
             </span>
             <span>
@@ -515,7 +514,7 @@ export function Journey({
             title={t(`Ngày ${i + 1}: ${m.title}`, `Day ${i + 1}: ${m.titleEn}`)}
             className={`grid aspect-square place-items-center rounded-xl text-lg font-bold transition ${
               i < j.done
-                ? 'bg-gradient-to-br from-emerald-400 to-teal-500 text-white'
+                ? 'bg-brand-700 text-white'
                 : i === j.current
                   ? 'bg-brand-50 ring-2 ring-brand-400 dark:bg-brand-950'
                   : 'bg-slate-100 opacity-60 dark:bg-slate-800'

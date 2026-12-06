@@ -75,7 +75,7 @@ export default function InstallPrompt() {
 
   return (
     <section className="card relative flex items-start gap-3 p-4">
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-violet-600 text-white shadow">
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-600 text-white shadow">
         <Smartphone className="h-5 w-5" />
       </span>
       <div className="min-w-0 flex-1">

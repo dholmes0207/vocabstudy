@@ -360,7 +360,7 @@ export default function Ielts() {
                         <span className="min-w-0 flex-1 font-semibold">
                           {t(...p.title)}
                           {p.passage.length >= 5 && (
-                            <span className="ml-2 rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-200">
+                            <span className="ml-2 rounded-full bg-brand-100 px-2 py-0.5 text-xs font-bold text-brand-700 dark:bg-brand-950 dark:text-brand-200">
                               {t(
                                 `Bài dài · ${p.passage.length} đoạn`,
                                 `Long · ${p.passage.length} paragraphs`
@@ -383,7 +383,7 @@ export default function Ielts() {
                         )}
                         {summaryDone[p.id] && (
                           <span
-                            className="text-xs font-bold text-violet-700 dark:text-violet-300"
+                            className="text-xs font-bold text-brand-700 dark:text-brand-300"
                             title={t('Điền tóm tắt', 'Summary completion')}
                           >
                             📝 {summaryDone[p.id].best}/{summaryDone[p.id].total}
@@ -519,7 +519,7 @@ export default function Ielts() {
             type="button"
             disabled={!bank}
             onClick={() => speak(2)}
-            className="rounded-2xl border-2 border-slate-200 p-4 text-left transition hover:border-fuchsia-400 disabled:opacity-60 dark:border-slate-700"
+            className="rounded-2xl border-2 border-slate-200 p-4 text-left transition hover:border-brand-400 disabled:opacity-60 dark:border-slate-700"
           >
             <span className="block text-2xl" aria-hidden="true">
               🎯
