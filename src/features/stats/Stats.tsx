@@ -437,7 +437,7 @@ function WeekTile({ label, now, before }: { label: string; now: number; before: 
       <p className="text-2xl font-extrabold tabular-nums">{now}</p>
       <p className="text-xs text-slate-500 dark:text-slate-400">{label}</p>
       <p
-        className={`mt-1 text-xs font-semibold ${diff > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500'}`}
+        className={`mt-1 text-xs font-semibold ${diff > 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'}`}
       >
         {diff > 0
           ? `▲ ${diff}`

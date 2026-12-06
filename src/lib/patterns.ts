@@ -12,18 +12,18 @@ export type Pair = [vi: string, en: string]
 export type Role = 'S' | 'V' | 'O' | 'C' | 'P' | 'T' | 'Q' | 'A' | 'J' | 'M' | 'K' | 'D'
 
 export const ROLES: Record<Role, { name: Pair; tone: string }> = {
-  S: { name: ['Chủ ngữ', 'Subject'], tone: 'bg-sky-500' },
-  V: { name: ['Động từ', 'Verb'], tone: 'bg-rose-500' },
-  O: { name: ['Tân ngữ', 'Object'], tone: 'bg-amber-500' },
-  C: { name: ['Bổ ngữ', 'Complement'], tone: 'bg-violet-500' },
-  P: { name: ['Nơi chốn', 'Place'], tone: 'bg-emerald-500' },
-  T: { name: ['Thời gian', 'Time'], tone: 'bg-cyan-600' },
-  Q: { name: ['Từ hỏi', 'Question word'], tone: 'bg-fuchsia-500' },
-  A: { name: ['Trợ động từ', 'Helper verb'], tone: 'bg-orange-500' },
-  J: { name: ['Từ nối', 'Linking word'], tone: 'bg-slate-500' },
-  M: { name: ['Tần suất', 'How often'], tone: 'bg-teal-500' },
-  K: { name: ['Cụm giới từ', 'Preposition phrase'], tone: 'bg-lime-600' },
-  D: { name: ['Phó từ', 'Adverb'], tone: 'bg-indigo-500' },
+  S: { name: ['Chủ ngữ', 'Subject'], tone: 'bg-sky-700' },
+  V: { name: ['Động từ', 'Verb'], tone: 'bg-rose-700' },
+  O: { name: ['Tân ngữ', 'Object'], tone: 'bg-amber-700' },
+  C: { name: ['Bổ ngữ', 'Complement'], tone: 'bg-violet-700' },
+  P: { name: ['Nơi chốn', 'Place'], tone: 'bg-emerald-700' },
+  T: { name: ['Thời gian', 'Time'], tone: 'bg-cyan-700' },
+  Q: { name: ['Từ hỏi', 'Question word'], tone: 'bg-fuchsia-700' },
+  A: { name: ['Trợ động từ', 'Helper verb'], tone: 'bg-orange-700' },
+  J: { name: ['Từ nối', 'Linking word'], tone: 'bg-slate-600' },
+  M: { name: ['Tần suất', 'How often'], tone: 'bg-teal-700' },
+  K: { name: ['Cụm giới từ', 'Preposition phrase'], tone: 'bg-lime-700' },
+  D: { name: ['Phó từ', 'Adverb'], tone: 'bg-indigo-600' },
 }
 
 export interface PatternSentence {

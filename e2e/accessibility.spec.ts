@@ -29,6 +29,10 @@ const SCREENS = [
   '/dictation',
   '/listen',
   '/topics',
+  // Coloured blocks, a segmented control, filter chips (docs/design/learner-walkthrough.md).
+  '/patterns',
+  '/speaking',
+  '/browse',
 ]
 
 for (const colorScheme of ['light', 'dark'] as const) {

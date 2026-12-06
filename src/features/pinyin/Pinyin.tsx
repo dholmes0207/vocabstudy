@@ -259,7 +259,7 @@ function TonePairs() {
                             {w.viRead}
                           </span>
                           {a === 3 && b === 3 && (
-                            <span className="text-[10px] font-semibold text-amber-600 dark:text-amber-300">
+                            <span className="text-[10px] font-semibold text-amber-700 dark:text-amber-300">
                               {t('đọc 2 + 3', 'said 2 + 3')}
                             </span>
                           )}

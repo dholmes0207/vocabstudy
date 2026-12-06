@@ -233,7 +233,7 @@ function StyleButton({
       className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold transition ${
         active
           ? 'bg-white text-brand-700 shadow-sm dark:bg-slate-900 dark:text-brand-200'
-          : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
+          : 'text-slate-600 hover:text-slate-800 dark:text-slate-300 dark:hover:text-slate-100'
       }`}
     >
       {children}
