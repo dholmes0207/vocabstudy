@@ -46,13 +46,11 @@ export default function Landing() {
       <Testimonials />
       <Faq />
       <section className="px-4 pb-20 pt-6">
-        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 via-indigo-600 to-violet-700 px-6 py-14 text-center text-white shadow-xl">
-          <div className="absolute -left-16 -top-16 h-56 w-56 rounded-full bg-white/10 blur-2xl" />
-          <div className="absolute -bottom-20 -right-10 h-64 w-64 rounded-full bg-fuchsia-400/20 blur-2xl" />
+        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-brand-800 px-6 py-14 text-center text-white">
           <h2 className="relative text-3xl font-extrabold tracking-tight sm:text-4xl">
             {t('Bắt đầu với 5 từ đầu tiên', 'Start with your first 5 words')}
           </h2>
-          <p className="relative mx-auto mt-3 max-w-xl text-indigo-100">
+          <p className="relative mx-auto mt-3 max-w-xl text-brand-100">
             {t(
               'Chỉ mất 2 phút. Không cần thẻ thanh toán, không cần tài khoản để học thử.',
               'It takes 2 minutes. No card, and no account needed to try it.'
@@ -83,7 +81,9 @@ function Hero() {
           </span>
           <h1 className="mt-5 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
             {t('Tự tin nói ngoại ngữ,', 'Speak a new language with confidence,')}{' '}
-            <span className="text-aurora">{t('mỗi ngày một chút.', 'a little every day.')}</span>
+            <span className="text-brand-700 dark:text-brand-300">
+              {t('mỗi ngày một chút.', 'a little every day.')}
+            </span>
           </h1>
           <p className="mt-5 max-w-xl text-lg text-slate-600 dark:text-slate-300">
             {t(
@@ -134,7 +134,6 @@ function HeroPreview() {
   const t = useT()
   return (
     <div className="relative mx-auto w-full max-w-md lg:max-w-none" aria-hidden="true">
-      <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-brand-400/30 via-violet-400/20 to-fuchsia-400/20 blur-2xl" />
       <div className="relative space-y-4">
         <div className="card rotate-[-1.5deg] p-6 shadow-xl">
           <div className="flex items-center justify-between">
@@ -250,7 +249,6 @@ function Features() {
   const items = [
     {
       icon: Brain,
-      tone: 'from-brand-500 to-indigo-600',
       title: t('Nhớ lâu, không học vẹt', 'Remember, don’t cram'),
       desc: t(
         'Lặp lại ngắt quãng hỏi lại đúng lúc bạn sắp quên. Tự nhớ lại thay vì đọc đi đọc lại.',
@@ -259,7 +257,6 @@ function Features() {
     },
     {
       icon: MessagesSquare,
-      tone: 'from-sky-500 to-cyan-600',
       title: t('Mẫu câu dùng ngay', 'Phrases you can use today'),
       desc: t(
         `${en.phrases} câu tiếng Anh, ${ko.phrases} câu tiếng Hàn và ${zh.phrases} câu tiếng Trung theo tình huống: chào hỏi, gọi món, hỏi đường… nghe, hiểu, xếp câu.`,
@@ -268,7 +265,6 @@ function Features() {
     },
     {
       icon: Mic,
-      tone: 'from-rose-500 to-pink-600',
       title: t('Luyện phát âm cho người Việt', 'Pronunciation for Vietnamese speakers'),
       desc: t(
         'Đọc vào micro để được chấm điểm. Bài riêng cho âm khó: th, âm cuối, ship/sheep.',
@@ -277,7 +273,6 @@ function Features() {
     },
     {
       icon: Headphones,
-      tone: 'from-emerald-500 to-teal-600',
       title: t('Nghe thụ động', 'Hands-free listening'),
       desc: t(
         'Bận tay, đang trên xe? Bấm một lần rồi nghe: từ, nghĩa, câu ví dụ — điều khiển từ màn hình khoá.',
@@ -286,7 +281,6 @@ function Features() {
     },
     {
       icon: Bot,
-      tone: 'from-violet-500 to-purple-600',
       title: t('Trợ lý AI', 'AI tutor'),
       desc: t(
         'Hỏi nghĩa, cách dùng, cách phân biệt từ dễ nhầm — giải thích theo đúng trình độ của bạn.',
@@ -295,7 +289,6 @@ function Features() {
     },
     {
       icon: BookOpenText,
-      tone: 'from-orange-400 to-rose-500',
       title: t('Đọc truyện, ngữ pháp, chủ đề', 'Stories, grammar, topics'),
       desc: t(
         `Tiếng Anh: ${en.stories} truyện ngắn chạm vào từ là ra nghĩa, ${en.grammar} bài ngữ pháp giải thích bằng tiếng Việt, ${en.topics} bộ từ theo tình huống.`,
@@ -304,7 +297,6 @@ function Features() {
     },
     {
       icon: Languages,
-      tone: 'from-fuchsia-500 to-rose-600',
       title: t('Thêm tiếng Hàn, tiếng Trung (beta)', 'Korean and Chinese too (beta)'),
       desc: t(
         `Tiếng Hàn: bảng chữ Hangul, ${ko.words} từ sơ cấp có cách đọc kiểu Việt, ${ko.phrases} mẫu câu giao tiếp, nghe số, đơn vị đếm, ${ko.topics} bộ chủ đề, ${ko.grammar} bài ngữ pháp và ${ko.stories} truyện ngắn. Tiếng Trung: ${zh.words} từ (đủ từ vựng HSK 1, HSK 2 và HSK 3) có pinyin và âm Hán Việt, bài pinyin & thanh điệu, ${zh.phrases} mẫu câu giao tiếp, lượng từ, nghe số, ${zh.topics} bộ chủ đề, ${zh.grammar} bài ngữ pháp và ${zh.stories} truyện ngắn. ${voiceNote}`,
@@ -313,7 +305,6 @@ function Features() {
     },
     {
       icon: Trophy,
-      tone: 'from-amber-500 to-orange-600',
       title: t('Vui để quay lại mỗi ngày', 'Fun to come back to'),
       desc: t(
         'Trò chơi, chuỗi ngày có khiên bảo vệ, quà nhãn dán khi đạt mục tiêu nhỏ, huy hiệu và cấp độ.',
@@ -333,9 +324,7 @@ function Features() {
       <div className="mx-auto mt-12 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((f) => (
           <div key={f.title} className="card p-6 transition hover:-translate-y-0.5 hover:shadow-md">
-            <span
-              className={`grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br ${f.tone} text-white shadow-md`}
-            >
+            <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-950/60 dark:text-brand-200">
               <f.icon className="h-5 w-5" />
             </span>
             <h3 className="mt-4 text-lg font-bold">{f.title}</h3>
@@ -385,7 +374,7 @@ function HowItWorks() {
       <ol className="mx-auto mt-12 grid max-w-5xl gap-4 md:grid-cols-3">
         {steps.map(([title, desc], i) => (
           <li key={title} className="card relative p-6">
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-violet-600 font-extrabold text-white shadow-md">
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-brand-700 font-extrabold text-white">
               {i + 1}
             </span>
             <h3 className="mt-4 text-lg font-bold">{title}</h3>

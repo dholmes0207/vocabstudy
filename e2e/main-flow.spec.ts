@@ -63,6 +63,14 @@ async function answerUntil(
 ) {
   for (let turn = 0; turn < 60; turn++) {
     if (await page.getByRole('heading', { name: done }).isVisible()) return
+    // A test cannot hear: pause listening questions the way a learner on a bus
+    // does. Guessing the heard word failed whenever a lesson-mate's meaning was
+    // among the options, which common-word distractors make likely.
+    const cantListen = page.getByRole('button', { name: /^Can't listen now/ })
+    if (await cantListen.isVisible()) {
+      await cantListen.click()
+      continue
+    }
     // The question card follows the session's Exit button; the page header
     // above it can mention words too ("the older the word…").
     const text = await page.locator('main').innerText()
@@ -85,8 +93,10 @@ async function answerUntil(
       expect(pick, `no right answer among ${labels.join(' / ')}`).toBeGreaterThanOrEqual(0)
       await options.nth(pick).click()
     } else {
+      // "Listen and type" shows the meaning, not the word.
+      const typed = words.find((w) => card.includes(meaning.get(w)?.meaning ?? '\0')) ?? shown
       const input = page.getByRole('textbox', { name: 'Your answer' })
-      await input.fill(shown)
+      await input.fill(typed)
       await input.press('Enter')
     }
     const next = page.getByRole('button', { name: /^(Next|Continue|See results)/ }).first()
