@@ -211,7 +211,7 @@ export default function Learn() {
       {saved.length > 0 && (
         <section className="card p-6" aria-labelledby="saved-words-title">
           <div className="flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-700 text-white">
+            <span className="grid h-11 w-11 place-items-center rounded-xl bg-amber-100 text-amber-800 dark:bg-amber-500/25 dark:text-amber-300">
               <BookmarkCheck className="h-6 w-6" aria-hidden="true" />
             </span>
             <div>
@@ -258,7 +258,7 @@ export default function Learn() {
 
       {offerPlacement && (
         <section className="card flex flex-wrap items-center gap-4 p-5">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-700 text-white">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-sky-100 text-sky-800 dark:bg-sky-500/25 dark:text-sky-300">
             <Gauge className="h-6 w-6" aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">
@@ -281,7 +281,7 @@ export default function Learn() {
       {/* Today's lesson */}
       <section className="card relative overflow-hidden p-6">
         <div className="flex items-center gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-700 text-white">
+          <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-600 text-white">
             <Sparkles className="h-6 w-6" />
           </span>
           <div>
@@ -352,7 +352,7 @@ export default function Learn() {
 
       {offerTestOut && nextDeck && (
         <section className="card flex flex-wrap items-center gap-4 p-5">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-700 text-white">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-blue-100 text-blue-800 dark:bg-blue-500/25 dark:text-blue-300">
             <FastForward className="h-6 w-6" aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">
