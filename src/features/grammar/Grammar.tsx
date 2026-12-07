@@ -64,6 +64,18 @@ function useGrammarPack(): { pack: GrammarPack | null; error: string | null } {
   return state
 }
 
+/**
+ * A lesson's tile takes the colour of its level (docs/design/visual-refresh.md),
+ * so the list shows at a glance where the easy lessons are.
+ */
+const LEVEL_TINT: Record<string, string> = {
+  A1: 'bg-emerald-100 dark:bg-emerald-500/25',
+  A2: 'bg-sky-100 dark:bg-sky-500/25',
+  B1: 'bg-amber-100 dark:bg-amber-500/25',
+  B2: 'bg-rose-100 dark:bg-rose-500/25',
+}
+const levelTint = (level: string): string => LEVEL_TINT[level] ?? 'bg-slate-100 dark:bg-slate-800'
+
 export default function Grammar() {
   const t = useT()
   const { unitId } = useParams()
@@ -119,7 +131,7 @@ function UnitList({ pack }: { pack: GrammarPack }) {
                 className="card flex items-center gap-4 p-4 transition hover:-translate-y-0.5"
               >
                 <span
-                  className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-50 text-2xl dark:bg-brand-950"
+                  className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-2xl ${levelTint(u.level)}`}
                   aria-hidden="true"
                 >
                   {u.emoji}
