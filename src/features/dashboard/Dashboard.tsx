@@ -352,7 +352,7 @@ function PhrasesCard({ code }: { code: string }) {
       to="/phrases"
       className="card group relative flex items-center gap-4 overflow-hidden p-5 transition hover:-translate-y-0.5 hover:shadow-md"
     >
-      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-700 text-2xl text-white">
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-2xl bg-emerald-100 text-emerald-800 dark:bg-emerald-500/25 dark:text-emerald-300">
         💬
       </span>
       <span className="min-w-0 flex-1">
@@ -386,7 +386,7 @@ function HangulCard() {
       to="/hangul"
       className="card group relative flex items-center gap-4 overflow-hidden p-5 transition hover:-translate-y-0.5 hover:shadow-md"
     >
-      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-700 text-2xl font-bold text-white">
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-2xl font-bold bg-orange-100 text-orange-800 dark:bg-orange-500/25 dark:text-orange-300">
         한
       </span>
       <span className="min-w-0 flex-1">
@@ -410,7 +410,7 @@ function PinyinCard() {
       to="/pinyin"
       className="card group relative flex items-center gap-4 overflow-hidden p-5 transition hover:-translate-y-0.5 hover:shadow-md"
     >
-      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-700 text-xl font-bold text-white">
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-xl font-bold bg-orange-100 text-orange-800 dark:bg-orange-500/25 dark:text-orange-300">
         mā
       </span>
       <span className="min-w-0 flex-1">
