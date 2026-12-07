@@ -53,3 +53,16 @@ Còn để chủ dự án quyết:
   tiếng Trung không chân cho đồng bộ, thêm một font CJK không chân vào trước `serif` trong `display`.
 - Bầu trời sao ("Bầu trời của bạn") vẫn bật được trong Cài đặt; người dùng cũ đã tự chọn "Full" giữ
   nguyên.
+
+## Chỉnh lại sau phản hồi (07/12): màu quá đục
+
+Chủ dự án thấy giao diện sau #303–#308 "giống chế độ mù màu": mọi ô biểu tượng cùng một xanh ngọc
+nhạt, chế độ tối nền xanh than. Sửa:
+
+- Thang `brand` tươi hơn (emerald; 600 = `#047857`, chữ trên nền trắng 5,5:1). Logo, icon, ảnh xem
+  trước theo màu mới.
+- `slate` của Tailwind đổi sang xám trung tính `zinc` cho cả app: chế độ tối thành xám đen trung tính
+  (`#09090b`) thay vì xanh than; chế độ sáng xám bớt ánh xanh.
+- Mỗi nhóm Luyện tập có màu phẳng riêng (`GROUP_TINT`: nghe xanh da trời, nói hồng, đọc viết hổ phách,
+  từ xanh lá, chữ và âm cam, trò chơi xanh mòng két, luyện thi xanh dương), không gradient, không tím.
+- Điểm sao màu hổ phách, thẻ lộ trình và ô "7 ngày đầu" xanh tươi hơn.

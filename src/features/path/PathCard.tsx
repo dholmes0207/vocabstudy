@@ -24,7 +24,7 @@ function Card({ code, levels }: { code: string; levels: PathLevel[] }) {
   return (
     <Link
       to="/path"
-      className="flex items-center gap-4 rounded-2xl bg-brand-700 p-4 text-white transition hover:bg-brand-800 dark:bg-brand-900 dark:hover:bg-brand-800"
+      className="flex items-center gap-4 rounded-2xl bg-brand-600 p-4 text-white transition hover:bg-brand-700 dark:bg-brand-800 dark:hover:bg-brand-700"
     >
       <span
         className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-white/20 text-3xl"
@@ -33,7 +33,7 @@ function Card({ code, levels }: { code: string; levels: PathLevel[] }) {
         {current.level.icon}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-xs font-semibold uppercase tracking-wide text-white/80">
+        <span className="block text-xs font-semibold uppercase tracking-wide text-white">
           {t('Lộ trình theo cấp', 'Level path')} ·{' '}
           {t(
             `Cấp ${current.level.n}/${levels.length}`,

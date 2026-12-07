@@ -12,8 +12,8 @@ export function LogoMark({ className = 'h-9 w-9' }: { className?: string }) {
     <svg viewBox="0 0 64 64" className={className} role="img" aria-label="VocaStudy">
       <defs>
         <linearGradient id={g} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#15805f" />
-          <stop offset="1" stopColor="#0f5d4a" />
+          <stop offset="0" stopColor="#059669" />
+          <stop offset="1" stopColor="#047857" />
         </linearGradient>
       </defs>
       <rect width="64" height="64" rx="16" fill={`url(#${g})`} />

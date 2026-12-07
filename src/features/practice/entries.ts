@@ -433,6 +433,20 @@ export function suggestable<T extends { to: string }>(entries: T[], warmingUp: b
   return warmingUp ? entries.filter((e) => WARMUP_FRIENDLY.has(e.to)) : entries
 }
 
+/**
+ * Each group's own flat colour for its icon tiles, so the hub reads at a glance
+ * (docs/design/visual-refresh.md): no gradients, no purple.
+ */
+export const GROUP_TINT: Record<PracticeGroup, string> = {
+  exam: 'bg-blue-100 text-blue-800 dark:bg-blue-500/25 dark:text-blue-300',
+  listen: 'bg-sky-100 text-sky-800 dark:bg-sky-500/25 dark:text-sky-300',
+  speak: 'bg-rose-100 text-rose-800 dark:bg-rose-500/25 dark:text-rose-300',
+  readwrite: 'bg-amber-100 text-amber-800 dark:bg-amber-500/25 dark:text-amber-300',
+  words: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/25 dark:text-emerald-300',
+  script: 'bg-orange-100 text-orange-800 dark:bg-orange-500/25 dark:text-orange-300',
+  games: 'bg-teal-100 text-teal-800 dark:bg-teal-500/25 dark:text-teal-300',
+}
+
 /** Which group each entry sits in; the test checks every entry has one. */
 export const GROUP_OF: Record<string, PracticeGroup> = {
   '/hsk': 'exam',

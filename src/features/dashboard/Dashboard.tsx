@@ -90,7 +90,7 @@ export default function Dashboard() {
             🔥 <b className="text-lg">{streak}</b> {t('ngày', streak === 1 ? 'day' : 'days')}
           </span>
           <span
-            className="text-sm text-brand-600 dark:text-brand-300"
+            className="text-sm text-amber-700 dark:text-amber-300"
             title={t('Điểm kinh nghiệm', 'Experience points')}
           >
             ⭐ <b className="text-lg">{stats?.xp ?? 0}</b>

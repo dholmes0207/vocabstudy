@@ -229,7 +229,7 @@ export function DailyGoal({
                 to={o.to}
                 className={`flex flex-col items-center gap-0.5 rounded-xl px-2 py-2.5 text-center text-sm font-semibold transition hover:-translate-y-0.5 ${
                   i === 1
-                    ? 'bg-brand-700 text-white'
+                    ? 'bg-brand-600 text-white'
                     : 'border border-slate-200 bg-white/60 hover:border-brand-300 dark:border-slate-700 dark:bg-slate-900/50'
                 }`}
               >
@@ -514,7 +514,7 @@ export function Journey({
             title={t(`Ngày ${i + 1}: ${m.title}`, `Day ${i + 1}: ${m.titleEn}`)}
             className={`grid aspect-square place-items-center rounded-xl text-lg font-bold transition ${
               i < j.done
-                ? 'bg-brand-700 text-white'
+                ? 'bg-brand-500 text-white'
                 : i === j.current
                   ? 'bg-brand-50 ring-2 ring-brand-400 dark:bg-brand-950'
                   : 'bg-slate-100 opacity-60 dark:bg-slate-800'

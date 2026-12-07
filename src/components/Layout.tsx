@@ -342,7 +342,7 @@ function StreakPill({ streak, xp }: { streak: number; xp: number }) {
           🔥 <b>{streak}</b> {t('ngày', streak === 1 ? 'day' : 'days')}
         </span>
         <span
-          className="flex items-center gap-1.5 text-brand-600 dark:text-brand-300"
+          className="flex items-center gap-1.5 text-amber-700 dark:text-amber-300"
           title={t('Điểm kinh nghiệm', 'Experience points')}
         >
           ⭐ {xp}
