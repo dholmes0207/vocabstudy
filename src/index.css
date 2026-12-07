@@ -67,7 +67,7 @@
      screens it is an ordinary block. */
   .session-actions {
     @apply sticky bottom-0 z-10 -mx-3 mt-5 bg-gradient-to-t from-paper from-60% to-transparent px-3 pt-5;
-    @apply dark:from-[#0b1120];
+    @apply dark:from-[#09090b];
     padding-bottom: calc(env(safe-area-inset-bottom) + 0.75rem);
   }
   /* Same bar inside a white card. */
@@ -113,7 +113,7 @@
   background: #fcfaf6;
 }
 :root.dark .sky.sky--plain {
-  background: #0b1120;
+  background: #09090b;
 }
 /* A device that could not keep up with the sky (skyRenderer sets the flag)
    also drops the frosted-glass blur, a common source of scroll jank on
@@ -127,7 +127,7 @@
   background-color: rgb(255 255 255 / 0.97);
 }
 :root.dark[data-sky-slow] .card {
-  background-color: rgb(15 23 42 / 0.96);
+  background-color: rgb(24 24 27 / 0.96);
 }
 
 /* Slightly quieter while studying: the sky stays alive, the eye goes to the card. */

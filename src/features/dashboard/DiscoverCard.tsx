@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { useSettings } from '@/store/settingsStore'
 import { useVisited } from '@/store/visitedStore'
-import { PRACTICE, entryDesc, suggestable } from '@/features/practice/entries'
+import { GROUP_OF, GROUP_TINT, PRACTICE, entryDesc, suggestable } from '@/features/practice/entries'
 import { availableIn } from '@/lib/packContent'
 import { pickDiscovery } from '@/lib/discover'
 import { today } from '@/lib/date'
@@ -36,7 +36,7 @@ export default function DiscoverCard() {
       className="card flex items-center gap-4 p-4 transition hover:border-brand-300 dark:hover:border-brand-700"
     >
       <span
-        className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-50 text-2xl text-brand-700 dark:bg-brand-950/60 dark:text-brand-200"
+        className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl text-2xl ${GROUP_TINT[GROUP_OF[entry.to]]}`}
         aria-hidden="true"
       >
         {typeof entry.icon === 'string' ? entry.icon : <entry.icon className="h-6 w-6" />}

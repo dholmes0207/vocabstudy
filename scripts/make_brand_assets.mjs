@@ -8,9 +8,9 @@
 import { writeFileSync } from 'node:fs'
 import { Resvg } from '@resvg/resvg-js'
 
-// Deep jade (docs/design/visual-refresh.md), light to dark.
-const BLUE = '#15805f'
-const VIOLET = '#0f5d4a'
+// Fresh emerald (docs/design/visual-refresh.md), light to dark.
+const BLUE = '#059669'
+const VIOLET = '#047857'
 const SPARK = '#fde68a'
 
 /** The mark's inner shapes on a 64-unit grid (bubble, V-tick, spark). */
@@ -69,7 +69,7 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
     <linearGradient id="word" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a8ddcb"/><stop offset="1" stop-color="#a8ddcb"/></linearGradient>
     ${grad('m')}
   </defs>
-  <rect width="1200" height="630" fill="#0c3d32"/>
+  <rect width="1200" height="630" fill="#064e3b"/>
   <g transform="translate(80 92) scale(2.1)"><rect width="64" height="64" rx="16" fill="url(#m)"/>${inner('m')}</g>
   <text x="240" y="178" font-family="Noto Sans" font-weight="900" font-size="88" fill="#ffffff">Voca<tspan fill="url(#word)">Study</tspan></text>
   <text x="82" y="318" font-family="Noto Sans" font-weight="800" font-size="56" fill="#ffffff">Speak a new language,</text>

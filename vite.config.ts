@@ -2,6 +2,7 @@ import { defineConfig } from 'vitest/config'
 import type { Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from 'tailwindcss'
+import tailwindColors from 'tailwindcss/colors'
 import type { Config as TailwindConfig } from 'tailwindcss'
 import autoprefixer from 'autoprefixer'
 import path from 'node:path'
@@ -76,20 +77,23 @@ const tailwind: TailwindConfig = {
   theme: {
     extend: {
       colors: {
-        // Deep jade (docs/design/visual-refresh.md): 600 reads 5.8:1 on white.
+        // Fresh emerald (docs/design/visual-refresh.md): 600 reads 5.5:1 on white.
         brand: {
-          50: '#edf8f4',
-          100: '#d3efe5',
-          200: '#a8ddcb',
-          300: '#72c4aa',
-          400: '#3ea888',
-          500: '#1d8b6c',
-          600: '#11735a',
-          700: '#0f5d4a',
-          800: '#0e4b3c',
-          900: '#0c3d32',
-          950: '#06241d',
+          50: '#ecfdf5',
+          100: '#d1fae5',
+          200: '#a7f3d0',
+          300: '#6ee7b7',
+          400: '#34d399',
+          500: '#10b981',
+          600: '#047857',
+          700: '#065f46',
+          800: '#064e3b',
+          900: '#053b2d',
+          950: '#022c22',
         },
+        // Neutral greys instead of Tailwind's blue-tinted slate: next to the
+        // greens and the warm paper, slate read as a dull navy in dark mode.
+        slate: tailwindColors.zinc,
         // Paper and the red of a seal: page background and the rare accent.
         paper: '#fcfaf6',
         seal: '#b83a1e',

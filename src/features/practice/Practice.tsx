@@ -3,6 +3,7 @@ import { ArrowRight, Sparkles } from 'lucide-react'
 import { useProvideContext } from '@/store/contextStore'
 import {
   GROUP_OF,
+  GROUP_TINT,
   KIND_OF,
   PRACTICE,
   entryDesc,
@@ -115,7 +116,9 @@ function EntryCard({
   const desc = entryDesc(e, code)
   return (
     <Link to={e.to} className="card tilt flex items-center gap-4 p-4 active:scale-[0.99]" {...tilt}>
-      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-50 text-2xl text-brand-700 dark:bg-brand-950/60 dark:text-brand-200">
+      <span
+        className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl text-2xl ${GROUP_TINT[GROUP_OF[e.to]]}`}
+      >
         {typeof e.icon === 'string' ? e.icon : <e.icon className="h-6 w-6" />}
       </span>
       <span className="min-w-0 flex-1">
