@@ -9,15 +9,21 @@ Supports MULTIPLE voices. For each voice it writes:
 and a manifest the app reads to offer a voice picker:
   public/audio/<code>/index.json  -> { "default": <key>, "voices": [...] }
 
-The app plays these static files (letting the user choose a voice) and only
-falls back to the browser's Web Speech API when no audio exists. The script is
-resumable — it skips files that already exist.
+The clips are not committed: the R2 bucket that serves /audio/* is their only
+home (docs/design/audio-r2.md). The workflow "Generate audio" lists what the
+bucket has, passes it with --have, records only what is missing or stale into
+public/audio (ignored by git) and uploads that. Only the manifest and the
+record of example sentences (scripts/audio-texts/) stay in the repository.
+
+The app plays the clips (letting the user choose a voice) and only falls back
+to the browser's Web Speech API when a clip is missing. The script is
+resumable — it skips clips that already exist locally or in the bucket.
 
 Example clips must say what the card shows. The sentence each clip was recorded
 from is kept in scripts/audio-texts/<code>.json; when an example is rewritten
 (scripts/patch_words.py) the next run notices the mismatch and re-records just
-that clip, for every voice. src/lib/dataset.test.ts fails while any clip is
-stale. `--seed-texts` records the current sentences for clips that already
+that clip, for every voice. src/lib/packAudio.test.ts fails while any clip is
+stale; --check (with --have) fails while any clip is missing from the bucket. `--seed-texts` records the current sentences for clips that already
 exist, without synthesising anything (one-off bootstrap).
 
 Usage:
@@ -27,6 +33,8 @@ Usage:
   python3 scripts/generate_audio.py --code en --no-examples
   python3 scripts/generate_audio.py --limit 20          # quick test on first 20
   python3 scripts/generate_audio.py --seed-texts        # bootstrap the sentence record
+  python3 scripts/generate_audio.py --code ko --have have.txt          # skip what the bucket has
+  python3 scripts/generate_audio.py --code ko --have have.txt --check  # list clips still missing
 
 To add/change voices, edit VOICES_BY_CODE below (pick from `edge-tts --list-voices`).
 Requires: pip install edge-tts
@@ -80,6 +88,20 @@ def speakable(text: str) -> str:
 PRON_OVERRIDES: dict[str, str] = {}
 
 
+def load_have(path: str | None) -> set[str]:
+    """Bucket keys already recorded ("ko/sunhi/w12.mp3"), one per line."""
+    if not path:
+        return set()
+    with open(path, encoding="utf-8") as f:
+        return {line.strip() for line in f if line.strip()}
+
+
+def clip_exists(code: str, voice: str, name: str, have: set[str]) -> bool:
+    """The clip is on disk (just recorded) or already in the bucket."""
+    key = f"{code}/{voice}/{name}"
+    return key in have or os.path.exists(os.path.join(ROOT, "public", "audio", key))
+
+
 def word_text(word: str) -> str:
     if word in PRON_OVERRIDES:
         return PRON_OVERRIDES[word]
@@ -111,6 +133,8 @@ async def main() -> None:
     ap.add_argument("--limit", type=int, default=0, help="only first N words (0 = all)")
     ap.add_argument("--no-examples", action="store_true", help="skip example sentences")
     ap.add_argument("--seed-texts", action="store_true", help="record current sentences for existing clips, synthesise nothing")
+    ap.add_argument("--have", help="file of bucket keys already recorded, one per line")
+    ap.add_argument("--check", action="store_true", help="only list clips missing from --have and disk; fail if any")
     args = ap.parse_args()
 
     all_voices = voices_for(args.code)
@@ -148,11 +172,28 @@ async def main() -> None:
             json.dump(ordered, f, ensure_ascii=False, indent=2)
             f.write("\n")
 
+    have = load_have(args.have)
+
+    if args.check:
+        missing = [
+            f"{args.code}/{v['key']}/{kind}{w['id']}.mp3"
+            for v in voices
+            for w in words
+            for kind in (["w", "e"] if w.get("exampleEn") and not args.no_examples else ["w"])
+            if not clip_exists(args.code, v["key"], f"{kind}{w['id']}.mp3", have)
+        ]
+        for key in missing[:20]:
+            print(f"  missing: {key}", file=sys.stderr)
+        if missing:
+            sys.exit(f"{len(missing)} clip(s) missing — run the script again to record them.")
+        print(f"All {len(words)} words have their clips in {len(voices)} voice(s).")
+        return
+
     if args.seed_texts:
         seeded = 0
         for w in words:
-            clips = [os.path.join(code_dir, v["key"], f"e{w['id']}.mp3") for v in all_voices]
-            if w.get("exampleEn") and all(os.path.exists(c) for c in clips) and str(w["id"]) not in texts:
+            clips_ok = all(clip_exists(args.code, v["key"], f"e{w['id']}.mp3", have) for v in all_voices)
+            if w.get("exampleEn") and clips_ok and str(w["id"]) not in texts:
                 texts[str(w["id"])] = w["exampleEn"]
                 seeded += 1
         save_texts()
@@ -161,6 +202,7 @@ async def main() -> None:
 
     sem = asyncio.Semaphore(args.concurrency)
     tasks = []
+    paths: list[str] = []
     # id -> list of pending example tasks; the record is updated only when every
     # voice re-recorded the new sentence.
     example_jobs: dict[str, list] = {}
@@ -170,15 +212,17 @@ async def main() -> None:
         for w in words:
             wid = w["id"]
             wpath = os.path.join(out_dir, f"w{wid}.mp3")
-            if not os.path.exists(wpath):
-                tasks.append(synth(word_text(w["word"]), wpath, v["voice"], args.rate, sem))
+            if not clip_exists(args.code, v["key"], f"w{wid}.mp3", have):
+                tasks.append(asyncio.ensure_future(synth(word_text(w["word"]), wpath, v["voice"], args.rate, sem)))
+                paths.append(wpath)
             if not args.no_examples and w.get("exampleEn"):
                 epath = os.path.join(out_dir, f"e{wid}.mp3")
                 stale = texts.get(str(wid)) != w["exampleEn"]
-                if not os.path.exists(epath) or stale:
+                if stale or not clip_exists(args.code, v["key"], f"e{wid}.mp3", have):
                     task = asyncio.ensure_future(synth(speakable(w["exampleEn"]), epath, v["voice"], args.rate, sem))
                     example_jobs.setdefault(str(wid), []).append(task)
                     tasks.append(task)
+                    paths.append(epath)
 
     planned = len(tasks)
     print(f"Voices: {[v['key'] for v in voices]} | words: {len(words)} | files to generate: {planned}")
@@ -199,15 +243,12 @@ async def main() -> None:
             texts[wid] = by_id[wid]["exampleEn"]
     save_texts()
 
-    total = 0
-    size = 0
-    for v in voices:
-        d = os.path.join(code_dir, v["key"])
-        for n in os.listdir(d):
-            if n.endswith(".mp3"):
-                total += 1
-                size += os.path.getsize(os.path.join(d, n))
-    print(f"Done. {total} files across {len(voices)} voice(s) ({size / 1e6:.1f} MB).")
+    # A failed clip may leave an empty or cut-off file: never let it be uploaded.
+    failed = [p for p, t in zip(paths, tasks) if not t.result()]
+    for p in failed:
+        if os.path.exists(p):
+            os.remove(p)
+    print(f"Done. Recorded {planned - len(failed)} clip(s) into public/audio/{args.code}/, {len(failed)} failed.")
 
 
 if __name__ == "__main__":

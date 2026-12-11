@@ -7,7 +7,7 @@ import type { Config as TailwindConfig } from 'tailwindcss'
 import autoprefixer from 'autoprefixer'
 import path from 'node:path'
 import { existsSync, readFileSync } from 'node:fs'
-import { readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { readdir, readFile, writeFile } from 'node:fs/promises'
 import type { ContentStats, PackStats } from './src/lib/contentStats'
 import { splitPack } from './src/lib/packDetails'
 
@@ -43,25 +43,6 @@ function minifyPacks(): Plugin {
           await writeFile(file, JSON.stringify(data))
         }
       }
-    },
-  }
-}
-
-// With AUDIO_FROM_R2=1 (set on Cloudflare Pages once the bucket is ready, see
-// docs/design/audio-r2.md) the clips are served from R2 by
-// functions/audio/[[path]].ts, so the deploy leaves them out: Pages allows
-// 20,000 files per deploy on the free plan and the clips alone are over 17,000.
-function audioFromR2(): Plugin {
-  let audioDir = ''
-  return {
-    name: 'audio-from-r2',
-    apply: 'build',
-    configResolved(config) {
-      audioDir = path.resolve(config.root, config.build.outDir, 'audio')
-    },
-    async closeBundle() {
-      if (process.env.AUDIO_FROM_R2 !== '1') return
-      await rm(audioDir, { recursive: true, force: true })
     },
   }
 }
@@ -191,7 +172,7 @@ function contentStats(): ContentStats {
 // Cloudflare Pages serves index.html for unknown paths (no top-level 404.html).
 export default defineConfig({
   base: '/',
-  plugins: [react(), minifyPacks(), audioFromR2()],
+  plugins: [react(), minifyPacks()],
   // Which build an error report came from: Cloudflare Pages sets the commit.
   define: {
     __BUILD_ID__: JSON.stringify((process.env.CF_PAGES_COMMIT_SHA ?? 'local').slice(0, 7)),
@@ -204,6 +185,22 @@ export default defineConfig({
     // (Cloudflare Pages among them) can skip dot-directories.
     manifest: 'asset-manifest.json',
   },
+  // The clips are not in the repository (docs/design/audio-r2.md): `npm run dev`
+  // fetches them from the live site so words can still be heard. AUDIO_ORIGIN
+  // points elsewhere, e.g. a `wrangler pages dev` with the bucket bound.
+  // Production builds and the e2e preview have no clips: the app falls back to
+  // the browser's voice, as it does for any clip that is missing.
+  server: {
+    proxy: {
+      '/audio/': {
+        target: process.env.AUDIO_ORIGIN || 'https://vocastudy.app',
+        changeOrigin: true,
+      },
+    },
+  },
+  // `vite preview` would reuse the proxy above; the e2e tests run on it and must
+  // not depend on the live site.
+  preview: { proxy: {} },
   css: {
     postcss: {
       plugins: [tailwindcss(tailwind), autoprefixer()],

@@ -38,3 +38,8 @@ pnpm-debug.log*
 
 # Python bytecode from running the build scripts.
 __pycache__/
+
+# Pronunciation clips live only in the R2 bucket (docs/design/audio-r2.md);
+# generate_audio.py records them here before the workflow uploads them.
+# The voice manifests (public/audio/<code>/index.json) stay in the repository.
+public/audio/**/*.mp3

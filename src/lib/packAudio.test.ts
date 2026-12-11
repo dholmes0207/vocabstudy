@@ -4,9 +4,14 @@ import type { LanguagePack } from '@/types'
 
 // Pre-recorded audio (scripts/generate_audio.py, generate_phrase_audio.py). A pack
 // either has none — the app reads it with the browser's voice — or has a voice
-// manifest at public/audio/<code>/index.json, and then every clip must be there
-// and say what the card shows: a rewritten example with its old clip is worse
-// than no clip, because the learner hears one sentence while reading another.
+// manifest at public/audio/<code>/index.json, and then every clip must say what
+// the card shows: a rewritten example with its old clip is worse than no clip,
+// because the learner hears one sentence while reading another.
+//
+// The clips themselves live only in the R2 bucket (docs/design/audio-r2.md), so
+// whether each one is there is checked by the "Generate audio" workflow against
+// the bucket (--check). Here: the manifests, and that the record of what each
+// clip says covers every word and phrase as it reads now.
 
 interface VoiceManifest {
   default: string
@@ -41,14 +46,9 @@ describe('pre-recorded audio', () => {
     const pack = json<LanguagePack>(`public/data/${code}.json`)
     const { voices } = manifestOf(code)
 
-    it('has a headword and an example clip for every word, in every voice', () => {
-      const missing: string[] = []
-      for (const v of voices)
-        for (const w of pack.words)
-          for (const kind of ['w', 'e'])
-            if (!existsSync(`public/audio/${code}/${v.key}/${kind}${w.id}.mp3`))
-              missing.push(`${v.key}/${kind}${w.id}.mp3 (${w.word})`)
-      expect(missing.slice(0, 20), `thiếu ${missing.length} file audio`).toEqual([])
+    it('lists only voices the pack can be read in', () => {
+      expect(voices.length).toBeGreaterThan(0)
+      for (const v of voices) expect(v.key, code).toMatch(/^[a-z]+$/)
     })
 
     it('records each example from the sentence the card shows', () => {
@@ -60,16 +60,12 @@ describe('pre-recorded audio', () => {
     })
 
     const phrasesFile = `public/data/phrases/${code}.json`
-    it.runIf(existsSync(phrasesFile))('has a clip for every phrase, made from its text', () => {
+    it.runIf(existsSync(phrasesFile))('records each phrase clip from its text', () => {
       const topics = json<{ topics: { phrases: { id: number; en: string }[] }[] }>(phrasesFile)
       const recorded = json<Record<string, string>>(`scripts/audio-texts/phrases-${code}.json`)
       const problems: string[] = []
-      for (const p of topics.topics.flatMap((t) => t.phrases)) {
+      for (const p of topics.topics.flatMap((t) => t.phrases))
         if (recorded[p.id] !== p.en) problems.push(`${p.id}: stale text`)
-        for (const v of voices)
-          if (!existsSync(`public/audio/${code}/${v.key}/p${p.id}.mp3`))
-            problems.push(`${p.id}: ${v.key}`)
-      }
       expect(
         problems.slice(0, 20),
         `chạy lại scripts/generate_phrase_audio.py --code ${code}`

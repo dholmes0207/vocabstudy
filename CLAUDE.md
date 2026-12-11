@@ -37,7 +37,8 @@ Repo này không ghi công cho Claude hay bất kỳ công cụ AI nào.
   - `src/store/`, `src/hooks/`, `src/components/`: store Zustand, hook, UI dùng chung.
   - `src/features/<tính năng>/`: từng màn hình.
   - `functions/api/`: API (Cloudflare Pages Functions).
-  - `public/data/`, `public/audio/`: dữ liệu và audio sinh sẵn.
+  - `public/data/`: dữ liệu sinh sẵn. `public/audio/`: chỉ manifest giọng (`index.json`); file mp3
+    nằm trên R2, không commit (`docs/design/audio-r2.md`).
   - `scripts/`: script dựng dữ liệu. `supabase/`: schema, mẫu email.
 - Không để file tạm, file nháp, code chết hay sản phẩm build trong repo.
 - Số liệu trên trang giới thiệu (số từ, truyện, bài ngữ pháp…) lấy từ `src/lib/contentStats.ts`,

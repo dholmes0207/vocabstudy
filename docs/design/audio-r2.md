@@ -11,25 +11,40 @@
 
 ## Cách làm
 
-- `public/audio/` trong repo vẫn là nguồn gốc. Script sinh audio, test `packAudio.test.ts` và
-  workflow "Generate audio" giữ nguyên.
-- Bucket R2 giữ một bản sao (mặc định tên `vocastudy-audio`), khoá giống đường dẫn trong
-  `public/audio`: `ko/sunhi/w12.mp3`, `ko/index.json`.
-- Workflow **"Sync audio to R2"** (`.github/workflows/audio-sync.yml`):
-  - mỗi lần push lên `main` có đổi `public/audio`, chỉ gửi file thêm hoặc sửa, xoá file đã bỏ;
-  - chạy tay thì đồng bộ toàn bộ, dùng một lần để đổ đầy bucket rỗng.
+- **Bucket R2 là nơi giữ audio duy nhất** (mặc định tên `vocastudy-audio`), khoá giống đường dẫn
+  `/audio/…`: `ko/sunhi/w12.mp3`, `ko/index.json`. File mp3 không nằm trong repo (`.gitignore`
+  bỏ qua `public/audio/**/*.mp3`).
+- Repo chỉ giữ phần nhỏ, cần cho code và test:
+  - manifest giọng `public/audio/<gói>/index.json` (app, `contentStats` và test đọc);
+  - bản ghi câu mà mỗi clip đọc: `scripts/audio-texts/<gói>.json`,
+    `scripts/audio-texts/phrases-<gói>.json`.
+- Workflow **"Generate audio"** (`.github/workflows/audio.yml`, chạy tay, chọn gói):
+  - liệt kê khoá bucket đang có, truyền cho script bằng `--have`;
+  - `generate_audio.py` và `generate_phrase_audio.py` chỉ thu clip thiếu hoặc lệch câu vào
+    `public/audio/<gói>/` của máy chạy, xoá clip thu lỗi để không bao giờ tải file hỏng;
+  - tải lên bucket, liệt kê lại rồi chạy `--check`: thiếu clip nào là workflow đỏ;
+  - đẩy thay đổi của bản ghi câu và manifest lên nhánh `chore/audio-<gói>` để mở PR.
+    `src/lib/packAudio.test.ts` đỏ trên `main` khi có từ mới hay câu mới chưa thu, cho tới khi
+    PR này được merge.
 - **Pages Function** `functions/audio/[[path]].ts` trả `/audio/*` từ bucket qua binding
   `AUDIO_BUCKET`:
   - đường dẫn không đổi, nên service worker (cache để học offline), header cache và mọi chỗ phát
     audio giữ nguyên;
   - hỗ trợ `Range` (Safari luôn xin từng đoạn) và `If-None-Match` (trả 304);
   - xin cả file (`bytes=0-`) thì trả 200 chứ không trả 206, vì service worker chỉ lưu được 200;
-  - không có binding, hoặc bucket thiếu file, thì trả file tĩnh của bản deploy; file không có ở
-    đâu cả thì trả 404. Không để Pages trả `index.html` với mã 200, vì service worker sẽ lưu
-    trang đó thay cho file mp3 và người học không bao giờ nghe được từ đó nữa.
-- Biến **`AUDIO_FROM_R2=1`** trên Cloudflare Pages: bản build bỏ thư mục `audio` (plugin
-  `audioFromR2` trong `vite.config.ts`). Khi đó deploy còn khoảng 130 file. Chưa đặt biến thì
-  bản build giữ audio như cũ, nên merge code trước khi bucket sẵn sàng vẫn an toàn.
+  - không có binding, hoặc bucket thiếu file, thì trả file tĩnh của bản deploy (giờ chỉ còn
+    manifest); file không có ở đâu cả thì trả 404, app đọc bằng giọng trình duyệt. Không để
+    Pages trả `index.html` với mã 200, vì service worker sẽ lưu trang đó thay cho file mp3 và
+    người học không bao giờ nghe được từ đó nữa.
+- Ở máy: `npm run dev` chuyển `/audio/*` sang vocastudy.app (proxy trong `vite.config.ts`, đổi
+  bằng biến `AUDIO_ORIGIN`). `npm run build`, `preview` và e2e không có audio, app đọc bằng giọng
+  trình duyệt.
+
+**Trước đây** (tới 12/2026) `public/audio/` trong repo là nguồn gốc, workflow "Sync audio to R2"
+chép sang bucket, và biến `AUDIO_FROM_R2=1` bảo bản build bỏ thư mục audio. Cách đó làm repo nặng
+hơn 330 MB với khoảng 22.000 file. Workflow đồng bộ và plugin `audioFromR2` đã bỏ; biến
+`AUDIO_FROM_R2` trên Cloudflare không còn tác dụng, có thể xoá. Các file cũ vẫn nằm trong lịch sử
+git; muốn repo nhẹ hẳn thì phải viết lại lịch sử (mục cuối).
 
 Vì sao không dùng tên miền riêng (`audio.vocastudy.app`) trỏ thẳng vào bucket: service worker
 bỏ qua mọi request khác tên miền, nên audio sẽ không còn dùng được khi mất mạng; ngoài ra phải
@@ -72,8 +87,8 @@ Trước đây các câu này đọc bằng giọng của trình duyệt. Firefo
 robot, nghe rất méo.
 
 - Workflow **"Record sentence audio to R2"** (`.github/workflows/text-audio.yml`) thu các câu
-  này bằng cùng giọng edge-tts, rồi tải **thẳng lên bucket**, không commit vào repo: khoảng
-  30.000 file, sinh ra từ `public/data` và `screens.json`.
+  này bằng cùng giọng edge-tts, rồi tải **thẳng lên bucket** như audio từ: khoảng 30.000 file,
+  sinh ra từ `public/data` và `screens.json`.
 - Tên file là dấu vân tay của chính câu đó: `<gói>/<giọng>/t/<clipId>.mp3` (`clipId` trong
   `src/lib/textHash.ts`, bản Python trong `scripts/generate_text_audio.py`, test giữ hai bên
   khớp nhau). Sửa câu thì có file mới, không bao giờ phát nhầm bản ghi cũ.
@@ -95,16 +110,14 @@ robot, nghe rất méo.
    - `R2_ACCESS_KEY_ID`;
    - `R2_SECRET_ACCESS_KEY`.
    - Nếu đặt tên bucket khác: thêm biến (Variables) `R2_AUDIO_BUCKET`.
-4. GitHub → Actions → **Sync audio to R2** → Run workflow. Lần đầu gửi khoảng 19.000 file,
-   vài phút. Sau đó chạy **Record sentence audio to R2** để thu các câu ngoài gói từ (mục
-   trên), khoảng 1 giờ.
-5. Cloudflare → Pages → dự án → Settings → **Bindings** → Add → R2 bucket:
+4. Cloudflare → Pages → dự án → Settings → **Bindings** → Add → R2 bucket:
    - tên biến `AUDIO_BUCKET`, chọn `vocastudy-audio`;
    - làm cho cả Production và Preview.
-6. Cùng trang Settings → **Variables and Secrets**: thêm `AUDIO_FROM_R2` = `1` cho Production
-   và Preview.
-7. Deploy lại (Retry deployment, hoặc merge PR kế tiếp). Kiểm tra:
-   - log build trên Pages chỉ tải lên khoảng 130 file;
+5. GitHub → Actions → **Generate audio** → Run workflow, lần lượt cho `en`, `ko`, `zh`. Bucket
+   rỗng thì lần đầu thu cả gói (gói `en` khoảng 18.000 file, có thể phải chạy lại nếu hết giờ;
+   lần sau làm tiếp phần còn thiếu). Sau đó chạy **Record sentence audio to R2** để thu các câu
+   ngoài gói từ (mục trên), khoảng 1 giờ.
+6. Kiểm tra:
    - `https://vocastudy.app/audio/en/aria/w1.mp3` trả `200 audio/mpeg` và có header
      `X-Audio-Source: r2` (`curl -sI <địa chỉ> | grep -i x-audio-source`);
    - `https://vocastudy.app/audio/en/aria/w99999.mp3` trả `404`.
@@ -112,20 +125,34 @@ robot, nghe rất méo.
    Đừng dựa vào mã 206 khi gửi `Range`: bộ nhớ đệm CDN của Cloudflare cũng trả 206 cho file
    tĩnh, nên mã này không chứng minh audio đến từ R2.
 
-Thứ tự 4 → 5 → 6 quan trọng: bucket phải có file trước khi bản deploy bỏ audio. Nếu làm ngược,
-trong lúc chờ app vẫn chạy, chỉ là đọc bằng giọng trình duyệt.
+Thiếu binding hoặc bucket chưa có file thì app vẫn chạy, chỉ là đọc bằng giọng trình duyệt.
+
+## Làm repo nhẹ hẳn (viết lại lịch sử, tuỳ chọn)
+
+Gỡ mp3 khỏi cây thư mục chỉ làm bản checkout nhẹ đi; khoảng 250 MB vẫn nằm trong lịch sử git.
+Muốn xoá hẳn phải viết lại lịch sử của `main`, mọi bản clone và nhánh đang mở đều phải lấy lại.
+Chỉ làm khi đã chắc bucket đủ file (bước 6), từ một bản clone mới:
+
+```bash
+pip install git-filter-repo
+git clone --mirror https://github.com/dholmes0207/vocabstudy.git && cd vocabstudy.git
+git filter-repo --path-glob 'public/audio/*/*/*.mp3' --invert-paths
+git push --force --mirror
+```
+
+Sau đó mỗi máy clone lại từ đầu. Pull request đã merge trên GitHub vẫn giữ commit cũ, nên dung
+lượng phía GitHub chỉ giảm hẳn khi nhờ GitHub Support dọn.
 
 ## Kiểm tra đã làm
 
 - `src/lib/audioServe.test.ts`: khoá hợp lệ, kiểu nội dung, mọi dạng `Range` của R2.
-- `wrangler pages dev` với R2 cục bộ, bản build ở chế độ `AUDIO_FROM_R2=1`:
+- `wrangler pages dev` với R2 cục bộ, bản build không có thư mục audio:
   - cả file 200 và trùng từng byte với file gốc;
   - `bytes=0-` trả 200; `bytes=0-1`, `bytes=100-199`, `bytes=-100` trả 206 đúng `Content-Range`;
   - `If-None-Match` trả 304; `HEAD` đúng `Content-Length`;
   - file không có và đường dẫn lạ trả 404.
 - Chromium có service worker: phát được qua Function, file được lưu vào cache
   `vocabstudy-content-v3`, ngắt mạng vẫn phát được.
-- Workflow đồng bộ chạy thử với `aws` giả:
-  - push PR tiếng Hàn: gửi đúng 1.145 file vào `ko/…`;
-  - chạy tay: đồng bộ cả 19.106 file;
-  - chưa có secret: chỉ cảnh báo.
+- `generate_audio.py` / `generate_phrase_audio.py` với danh sách khoá của 22.012 file cũ làm
+  `--have` và thư mục `public/audio` rỗng: `--check` qua cho cả ba gói, lần chạy thường không
+  có gì để thu; bỏ `--have` thì `--check` báo thiếu (gói `ko`: 1.012 clip).

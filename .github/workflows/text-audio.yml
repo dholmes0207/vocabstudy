@@ -12,7 +12,7 @@
 #
 # Records in batches and uploads after each one, so a run that times out keeps
 # what it made and the next run carries on. Needs the same secrets as
-# "Sync audio to R2"; without them it only warns.
+# "Generate audio"; without them it only warns.
 name: Record sentence audio to R2
 
 on:

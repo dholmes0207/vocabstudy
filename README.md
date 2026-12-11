@@ -57,11 +57,11 @@ Chỉ **lần thử đầu tiên** của mỗi từ được ghi vào SRS — nh
 
 ### 🔊 Phát âm bằng giọng Neural
 
-Mỗi từ và câu ví dụ đều có **file MP3 giọng đọc AI (Neural) chuẩn Mỹ** (nghe tự nhiên), tạo sẵn bằng thư viện **`edge-tts`** (giọng Microsoft Edge, miễn phí, không cần API key) và đặt trong `public/audio/en/`. App phát file tĩnh (chỉnh tốc độ qua `playbackRate`), tự động **fallback sang Web Speech API** của trình duyệt nếu thiếu file. Có thể chọn giọng fallback trong _Cài đặt → Phát âm_.
+Mỗi từ và câu ví dụ đều có **file MP3 giọng đọc AI (Neural) chuẩn Mỹ** (nghe tự nhiên), tạo sẵn bằng thư viện **`edge-tts`** (giọng Microsoft Edge, miễn phí, không cần API key) và lưu trên bucket Cloudflare R2. App phát file `/audio/…` (chỉnh tốc độ qua `playbackRate`), tự động **fallback sang Web Speech API** của trình duyệt nếu thiếu file. Có thể chọn giọng fallback trong _Cài đặt → Phát âm_.
 
-**Tiếng Hàn, tiếng Trung:** cùng cách làm, mỗi gói có hai giọng riêng (SunHi / InJoon, Xiaoxiao / Yunxi), khai báo trong `VOICES_BY_CODE` của `scripts/generate_audio.py`. Sinh bằng workflow **"Generate audio"** trên GitHub (tab Actions → Run workflow → chọn gói): workflow ghi từ, câu ví dụ, mẫu câu, chạy `src/lib/packAudio.test.ts` rồi đẩy lên nhánh `chore/audio-<gói>`. Khi gói chưa có `public/audio/<gói>/index.json`, app đọc bằng giọng của trình duyệt như trước.
+**Tiếng Hàn, tiếng Trung:** cùng cách làm, mỗi gói có hai giọng riêng (SunHi / InJoon, Xiaoxiao / Yunxi), khai báo trong `VOICES_BY_CODE` của `scripts/generate_audio.py`. Sinh bằng workflow **"Generate audio"** trên GitHub (tab Actions → Run workflow → chọn gói): workflow chỉ thu từ, câu ví dụ, mẫu câu mà bucket còn thiếu hoặc đã đổi câu, tải thẳng lên R2, kiểm tra bucket đủ file, rồi đẩy bản ghi câu (`scripts/audio-texts/`) lên nhánh `chore/audio-<gói>` để mở PR. Khi gói chưa có `public/audio/<gói>/index.json`, app đọc bằng giọng của trình duyệt như trước.
 
-**Lưu trữ:** `public/audio/` trong repo là nguồn gốc; bản deploy lấy audio từ bucket Cloudflare R2 (workflow **"Sync audio to R2"** tự đồng bộ khi `main` đổi audio), vì Pages giới hạn 20.000 file mỗi lần deploy. Chi tiết: [`docs/design/audio-r2.md`](docs/design/audio-r2.md).
+**Lưu trữ:** file mp3 **không nằm trong repo**; bucket R2 là nơi giữ duy nhất, phục vụ qua `functions/audio/[[path]].ts`. Repo chỉ giữ manifest giọng `public/audio/<gói>/index.json` và bản ghi câu đã thu. Chi tiết: [`docs/design/audio-r2.md`](docs/design/audio-r2.md).
 
 **Câu ngoài gói từ:** cụm "Hay đi chung với", câu ngữ pháp, câu truyện và những gì các trang Hangul, Pinyin, Lượng từ, Nghe số, Hán Việt đọc (khoảng 15.000 câu) cũng có giọng thu sẵn. Các file này không nằm trong repo: workflow **"Record sentence audio to R2"** thu bằng `scripts/generate_text_audio.py` rồi đưa thẳng lên R2, đặt tên theo dấu vân tay của câu, và chỉ thu câu mới mỗi khi `main` đổi dữ liệu. Câu chưa thu thì app đọc bằng giọng trình duyệt.
 ---
@@ -92,7 +92,7 @@ npm run build && npm run pages:dev
 ```
 
 > 💡 Chưa cấu hình Supabase → app vẫn chạy ở **chế độ khách** (tiến độ lưu localStorage). Tài khoản **đầu tiên đăng ký = admin**.
-> Audio phát âm tạo sẵn trong `public/audio/en/` (~56MB) nên chạy được ngay, kể cả offline.
+> Audio phát âm không có trong repo: `npm run dev` lấy qua proxy từ vocastudy.app (đổi bằng biến `AUDIO_ORIGIN`). Bản `build`/`preview` ở local không có audio nên đọc bằng giọng trình duyệt.
 
 ### 🧪 Kiểm tra trước khi push
 
@@ -127,17 +127,19 @@ npm run e2e            # Playwright — luồng học chính trên bản build
 
 Audio được sinh bằng `edge-tts` (Python). Cần khi bạn muốn đổi giọng, đổi tốc độ, hoặc tạo audio cho ngôn ngữ mới:
 
+Cách thường dùng là workflow **"Generate audio"** (mục trên). Chạy tay ở máy:
+
 ```bash
 pip install edge-tts
-python3 scripts/generate_audio.py                       # giọng mặc định en-US-AriaNeural
-python3 scripts/generate_audio.py --voice en-US-JennyNeural   # đổi giọng
-python3 scripts/generate_audio.py --voice en-GB-SoniaNeural --rate -10%   # giọng Anh-Anh, chậm hơn
-edge-tts --list-voices                                  # xem toàn bộ giọng có sẵn
+python3 scripts/generate_audio.py --code en               # thu mọi clip chưa có trên đĩa
+python3 scripts/generate_audio.py --code en --have have.txt          # bỏ qua clip bucket đã có
+python3 scripts/generate_audio.py --code en --have have.txt --check  # liệt kê clip còn thiếu
+edge-tts --list-voices                                    # xem toàn bộ giọng có sẵn
 ```
 
-Script **bỏ qua file đã có** (chạy lại an toàn) và tạo `<voiceKey>/wN.mp3` (từ) + `<voiceKey>/eN.mp3` (câu ví dụ) trong `public/audio/<code>/`, kèm manifest `index.json`. Sửa danh sách giọng ở biến `VOICES` trong script.
+`have.txt` là danh sách khoá trong bucket (`en/aria/w1.mp3`…), mỗi dòng một khoá. Script **bỏ qua clip đã có** (chạy lại an toàn) và tạo `<voiceKey>/wN.mp3` (từ) + `<voiceKey>/eN.mp3` (câu ví dụ) trong `public/audio/<code>/` (git bỏ qua các file này), kèm manifest `index.json`; sau đó tải lên R2. Sửa danh sách giọng ở `VOICES_BY_CODE` trong script.
 
-Câu mà mỗi clip ví dụ được đọc từ đó được ghi ở `scripts/audio-texts/<code>.json`: **sửa câu ví dụ rồi chạy lại script là nó tự đọc lại đúng clip đó** (mọi giọng). Test dataset fail nếu clip lệch câu; app gắn `?v=<hash câu>` vào URL clip nên người học không nghe nhầm bản cũ trong cache.
+Câu mà mỗi clip ví dụ được đọc từ đó được ghi ở `scripts/audio-texts/<code>.json`: **sửa câu ví dụ rồi chạy lại script là nó tự đọc lại đúng clip đó** (mọi giọng). `src/lib/packAudio.test.ts` fail nếu clip lệch câu; app gắn `?v=<hash câu>` vào URL clip nên người học không nghe nhầm bản cũ trong cache.
 
 ### Sửa / bổ sung nội dung một từ
 
@@ -294,6 +296,6 @@ Dữ liệu từ vựng — **1000 từ lõi + phần mở rộng B1, không tr�
 
 **Thứ tự lưu trong `en.json` chính là lộ trình học** (màn Học từ mới và các bộ 20 từ đi theo đúng thứ tự này): nhóm tần suất cao nhất trước (_the, of, to, in, is, you…_) → từ đời sống A1–A2 (_water, bread, mother…_) → nhóm học thuật hơn từ tài liệu gốc. Riêng màn **Tra cứu** xếp theo bảng chữ cái cho dễ tìm.
 
-> Bộ kiểm thử `src/lib/dataset.test.ts` khoá các cam kết trên: ít nhất 1000 từ, id liên tục từ 1, 1000 từ đầu là lõi (`stage: 1`) và phần sau là B1 (`stage: 2`, bắt buộc có cụm đi kèm + mẹo), không trùng từ, **mọi từ đều có IPA + cách đọc + đủ 4 file audio** (từ & ví dụ × 2 giọng).
+> Bộ kiểm thử `src/lib/dataset.test.ts` khoá các cam kết trên: ít nhất 1000 từ, id liên tục từ 1, 1000 từ đầu là lõi (`stage: 1`) và phần sau là B1 (`stage: 2`, bắt buộc có cụm đi kèm + mẹo), không trùng từ, **mọi từ đều có IPA + cách đọc**. Việc đủ file audio (từ & ví dụ × 2 giọng) do workflow "Generate audio" kiểm tra trên bucket.
 
-**Mã nguồn**: [MIT](LICENSE). **Nội dung học** (PDF gốc, bộ từ vựng `public/data/`, audio `public/audio/`) là tài liệu bên thứ ba, đính kèm cho mục đích học tập và **không** thuộc phạm vi giấy phép MIT — xem phần ghi chú cuối [`LICENSE`](LICENSE).
+**Mã nguồn**: [MIT](LICENSE). **Nội dung học** (PDF gốc, bộ từ vựng `public/data/`, audio phát âm trên R2) là tài liệu bên thứ ba, đính kèm cho mục đích học tập và **không** thuộc phạm vi giấy phép MIT — xem phần ghi chú cuối [`LICENSE`](LICENSE).
